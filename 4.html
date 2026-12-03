@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru-RU">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>НАЗВАНИЕ КНИГИ — страница 4</title>
+  <link rel="icon" type="image/png" href="./assets/img/icon.png">
+
+  <!-- Стили: main.css (всё общее + адаптивность), 4.css (только сцена), ui.css (интерфейс ридера) -->
+  <link rel="stylesheet" href="./assets/main.css">
+  <link rel="stylesheet" href="./assets/4.css">
+  <link rel="stylesheet" href="./assets/ui.css">
+
+  <!-- Снять лоадер сразу после загрузки страницы -->
+  <script>
+    window.addEventListener('load', function () {
+      var loader = document.getElementById('loader');
+      if (loader) loader.remove();
+    });
+  </script>
+
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function (m, e, t, r, i, k, a) {
+      m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments) };
+      m[i].l = 1 * new Date();
+      for (var j = 0; j < document.scripts.length; j++) { if (document.scripts[j].src === r) { return; } }
+      k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a)
+    })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js?id=104276774', 'ym');
+    ym(104276774, 'init', { ssr: true, webvisor: true, clickmap: true, ecommerce: "dataLayer", accurateTrackBounce: true, trackLinks: true });
+  </script>
+  <!-- /Yandex.Metrika counter -->
+
+  <script src="./postMessageHandler.js"></script>
+  <script src="./assets/ui.js"></script>
+</head>
+
+<body>
+
+  <!-- Прелоадер -->
+  <div id="loader">
+    <div class="lds-ring"><div></div><div></div><div></div><div></div></div>
+  </div>
+
+  <main>
+
+    <!-- ================================================================
+         ТЕКСТ СТРАНИЦЫ — единственное место, куда переносится текст.
+         Один <p> = один абзац. Заголовок — <h1>. Подзаголовок —
+         <div class="content-item"><h3>…</h3></div>. Дублировать для
+         мобильных НЕ нужно: раскладка перестраивается в main.css.
+         ================================================================ -->
+    <section id="content">
+      <div id="textbox">
+        <p>Экран 4</p>
+        <div class="content-item">
+          <h3>13.  МГУ - ДЕНЬ</h3>
+          <p>Даяна бродит по коридорам университета в поисках кафедры. На телефон приходит странное сообщение с инструкцией на латыни и подписью «No caller ID».</p>
+        </div>
+        <div class="content-item">
+          <h3>14.  КАФЕДРА ЛИНГВИСТИКИ</h3>
+          <p>Даяна знакомится с бойкой и навязчивой одногруппницей Аней. Аня навязывает ей дружбу и записывает номер телефона.</p>
+        </div>
+        <div class="content-item">
+          <h3>15. УЛИЦА / КВАРТИРА ДАЯНЫ - ВЕЧЕР</h3>
+          <p>Выходя из универа, Даяна получает второе сообщение с мемом про «Мозг социофоба». Она в панике оглядывается, но никого не находит.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         СЦЕНА — фон без людей + слой толпы + слой мужчины под фонарём.
+         Толпа и мужчина «идут» (покачивание шага, медленно приближаются),
+         фонарь мерцает, розовые огни пульсируют.
+         Вся анимация — CSS-keyframes в 4.css, page4.js только запускает её.
+         ================================================================ -->
+    <div id="scene">
+      <div id="overflow-wrapper">
+        <img class="scene__img" id="bg" src="./assets/img/page-4/bg.png" alt="Вечерняя улица, толпа идёт под фонарём">
+
+        <!-- Свет фонаря и розовые огни: CSS-градиенты -->
+        <div id="lamp" aria-hidden="true"></div>
+        <div id="signs" aria-hidden="true"></div>
+
+        <!-- Слои людей -->
+        <img class="scene__img" id="man" src="./assets/img/page-4/man.png" alt="">
+        <img class="scene__img" id="crowd" src="./assets/img/page-4/crowd.png" alt="">
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Логика сцены страницы 4 -->
+  <script src="./assets/page4.js"></script>
+
+  <noscript>
+    <div><img src="https://mc.yandex.ru/watch/104276774" style="position:absolute; left:-9999px;" alt=""></div>
+  </noscript>
+</body>
+
+</html>
