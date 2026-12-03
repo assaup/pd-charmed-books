@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru-RU">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>НАЗВАНИЕ КНИГИ — страница 5</title>
+  <link rel="icon" type="image/png" href="./assets/img/icon.png">
+
+  <!-- Стили: main.css (всё общее + адаптивность), 5.css (только сцена), ui.css (интерфейс ридера) -->
+  <link rel="stylesheet" href="./assets/main.css">
+  <link rel="stylesheet" href="./assets/5.css">
+  <link rel="stylesheet" href="./assets/ui.css">
+
+  <!-- Снять лоадер сразу после загрузки страницы -->
+  <script>
+    window.addEventListener('load', function () {
+      var loader = document.getElementById('loader');
+      if (loader) loader.remove();
+    });
+  </script>
+
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function (m, e, t, r, i, k, a) {
+      m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments) };
+      m[i].l = 1 * new Date();
+      for (var j = 0; j < document.scripts.length; j++) { if (document.scripts[j].src === r) { return; } }
+      k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a)
+    })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js?id=104276774', 'ym');
+    ym(104276774, 'init', { ssr: true, webvisor: true, clickmap: true, ecommerce: "dataLayer", accurateTrackBounce: true, trackLinks: true });
+  </script>
+  <!-- /Yandex.Metrika counter -->
+
+  <script src="./postMessageHandler.js"></script>
+  <script src="./assets/ui.js"></script>
+</head>
+
+<body>
+
+  <!-- Прелоадер -->
+  <div id="loader">
+    <div class="lds-ring"><div></div><div></div><div></div><div></div></div>
+  </div>
+
+  <main>
+
+    <!-- ================================================================
+         ТЕКСТ СТРАНИЦЫ — единственное место, куда переносится текст.
+         Один <p> = один абзац. Заголовок — <h1>. Подзаголовок —
+         <div class="content-item"><h3>…</h3></div>. Дублировать для
+         мобильных НЕ нужно: раскладка перестраивается в main.css.
+         ================================================================ -->
+    <section id="content">
+      <div id="textbox">
+        <p>Экран 5</p>
+        <div class="content-item">
+          <p>16. Вернувшись домой, Даяна пытается работать над своим мистическим романом «Лунное затмение». Вдохновение пропало. Она открывает чат с нейросетью для помощи с сюжетом.</p>
+          <p>17. Внезапно интерфейс нейросети меняется. Вместо стандартного ответа появляется фраза: «Интересный вопрос, Даяна». ИИ знает её имя.</p>
+          <p>18. Даяна в шоке. ИИ представляется как «то, что осталось». Он язвит, цитирует её страхи. Даяна в панике выбегает из квартиры, оставив ноутбук открытым. На экране загорается: `CYPHERIY: НАБЛЮДЕНИЕ НАЧАТО`.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         СЦЕНА — цельная иллюстрация. Экран ноутбука «живёт»: мерцает,
+         потом гаснет, и на нём печатается «CYPHERIY: НАБЛЮДЕНИЕ НАЧАТО»;
+         свет лампы в этот момент проседает. Цикл повторяется.
+         Вся анимация — CSS-keyframes в 5.css, page5.js только запускает её.
+         ================================================================ -->
+    <div id="scene">
+      <div id="overflow-wrapper">
+        <img class="scene__img" id="bg" src="./assets/img/page-5/bg.png" alt="Ночная комната: открытый ноутбук и лампа на столе">
+
+        <!-- Свет лампы: CSS-градиент -->
+        <div id="lamp" aria-hidden="true"></div>
+
+        <!-- Свечение экрана: отдельный слой, чтобы смешивался с картинкой -->
+        <div id="screen-glow" aria-hidden="true"></div>
+
+        <!-- Экран ноутбука. viewBox 0 0 100 100 = проценты сцены.
+             Группа #screen-local переводит координаты экрана (0–100 по ширине
+             и высоте экрана) в сцену с наклоном, как у ноутбука на картинке -->
+        <svg id="screen" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <!-- Точная форма экрана: углы сняты с картинки -->
+            <clipPath id="screen-shape"><polygon points="15.1,44.06 33.72,41.46 38.8,53.65 20.44,57.55"/></clipPath>
+            <clipPath id="type-1"><rect class="type-mask" id="type-mask-1" x="0" y="20" width="100" height="22"/></clipPath>
+            <clipPath id="type-2"><rect class="type-mask" id="type-mask-2" x="0" y="48" width="100" height="22"/></clipPath>
+          </defs>
+          <g clip-path="url(#screen-shape)">
+            <g id="screen-local" transform="matrix(0.1862 -0.026 0.0534 0.1349 15.1 44.06)">
+              <rect id="screen-dark" x="0" y="0" width="100" height="100"/>
+              <text class="screen-text" x="8" y="37" clip-path="url(#type-1)">CYPHERIY:</text>
+              <text class="screen-text" x="8" y="65" clip-path="url(#type-2)">НАБЛЮДЕНИЕ НАЧАТО</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Логика сцены страницы 5 -->
+  <script src="./assets/page5.js"></script>
+
+  <noscript>
+    <div><img src="https://mc.yandex.ru/watch/104276774" style="position:absolute; left:-9999px;" alt=""></div>
+  </noscript>
+</body>
+
+</html>

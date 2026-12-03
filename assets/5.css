@@ -1,0 +1,151 @@
+/* ==========================================================================
+   5.css — сцена страницы 5 «CYPHERIY: НАБЛЮДЕНИЕ НАЧАТО».
+   Сцена — одна цельная картинка. Поверх:
+     #lamp   — свет настольной лампы;
+     #screen-glow — свечение экрана ноутбука;
+     #screen — SVG поверх экрана: затемнение и текст.
+   Цикл 10 с: экран мерцает → вспышка → экран гаснет, лампа проседает →
+   печатается «CYPHERIY:» и «НАБЛЮДЕНИЕ НАЧАТО» → держится → всё сначала.
+   Анимация целиком на CSS; page5.js только добавляет класс .is-running.
+   Координаты — в % от #scene. Углы экрана — в 5.html (polygon и matrix).
+   ========================================================================== */
+
+/* ---------- Слои сцены ---------- */
+
+#bg {
+  left: 0;
+  top: 0;
+  width: 100%;
+  z-index: 2;
+}
+
+/* Без isolate screen смешивался бы с фоном страницы, а не с картинкой */
+#overflow-wrapper {
+  isolation: isolate;
+}
+
+/* Свет лампы: плафон (24% 33%) и пятно света на столе */
+#lamp {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background:
+    radial-gradient(7% 6% at 24% 33%,
+      rgba(210, 250, 255, 0.85) 0%, rgba(0, 0, 0, 0) 100%),
+    radial-gradient(24% 20% at 35% 50%,
+      rgba(150, 200, 255, 0.4) 0%, rgba(0, 0, 0, 0) 100%);
+  mix-blend-mode: screen;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+#screen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* Свечение экрана — добавляет свет. Обрезано по форме экрана
+   (те же углы, что у polygon в 5.html) */
+#screen-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  clip-path: polygon(15.1% 44.06%, 33.72% 41.46%, 38.8% 53.65%, 20.44% 57.55%);
+  background: rgb(170, 245, 255);
+  mix-blend-mode: screen;
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+/* Погасший экран */
+#screen-dark {
+  fill: rgb(8, 12, 38);
+  opacity: 0;
+}
+
+/* Надпись. Координаты экрана: ширина экрана = 100 единиц */
+.screen-text {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 8px;
+  font-weight: 700;
+  fill: rgb(120, 245, 255);
+  opacity: 0;
+}
+
+/* Маски «печати»: растут слева направо, открывая буквы по одной */
+.type-mask {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+/* ---------- Анимация ---------- */
+
+.is-running #lamp         { animation: lamp-dip 10s linear infinite; }
+.is-running #screen-glow  { animation: screen-glow 10s linear infinite; }
+.is-running #screen-dark  { animation: screen-dark 10s linear infinite; }
+.is-running .screen-text  { animation: text-show 10s linear infinite; }
+/* steps(N) — N букв в строке: каждая ступенька открывает одну букву */
+.is-running #type-mask-1  { animation: type-1 10s steps(9, end) infinite; }
+.is-running #type-mask-2  { animation: type-2 10s steps(17, end) infinite; }
+
+/* Лампа: на сбое экрана мигает и проседает, потом возвращается */
+@keyframes lamp-dip {
+  0%, 38%   { opacity: 0.3; }
+  39%       { opacity: 0.05; }
+  40%       { opacity: 0.35; }
+  41%       { opacity: 0.08; }
+  44%, 92%  { opacity: 0.12; }
+  97%, 100% { opacity: 0.3; }
+}
+
+/* Экран: мерцает, вспыхивает перед сбоем, потом свечение уходит */
+@keyframes screen-glow {
+  0%, 100% { opacity: 0.15; }
+  12%      { opacity: 0.3; }
+  24%      { opacity: 0.12; }
+  34%      { opacity: 0.3; }
+  38%      { opacity: 0.9; }
+  40%      { opacity: 0; }
+  95%      { opacity: 0; }
+}
+
+@keyframes screen-dark {
+  0%, 38%  { opacity: 0; }
+  40%, 92% { opacity: 0.92; }
+  97%, 100% { opacity: 0; }
+}
+
+@keyframes text-show {
+  0%, 41%  { opacity: 0; }
+  42%, 92% { opacity: 1; }
+  95%, 100% { opacity: 0; }
+}
+
+/* Первая строка печатается на 42–50% цикла, вторая — на 51–66% */
+@keyframes type-1 {
+  0%, 42%   { transform: scaleX(0); }
+  50%, 97%  { transform: scaleX(1); }
+  98%, 100% { transform: scaleX(0); }
+}
+
+@keyframes type-2 {
+  0%, 51%   { transform: scaleX(0); }
+  66%, 97%  { transform: scaleX(1); }
+  98%, 100% { transform: scaleX(0); }
+}
+
+/* Уменьшение анимации в системе — экран просто светится, без надписи */
+@media (prefers-reduced-motion: reduce) {
+  .is-running #lamp,
+  .is-running #screen-glow,
+  .is-running #screen-dark,
+  .is-running .screen-text,
+  .is-running .type-mask {
+    animation: none;
+  }
+}
