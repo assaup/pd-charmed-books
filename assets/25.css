@@ -1,0 +1,229 @@
+/* 25.css — сцена 25: курсовая сдана; по неоновым контурам к листу бежит его сигнал */
+
+@property --tx {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 67%;
+}
+
+@property --ty {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 11%;
+}
+
+/* Без isolate screen смешивался бы с фоном страницы, а не с картинкой */
+#overflow-wrapper {
+  isolation: isolate;
+}
+
+#bg,
+#lines,
+#trace {
+  left: 0;
+  top: 0;
+  width: 100%;
+}
+
+#bg {
+  z-index: 1;
+}
+
+/* Огни города: три группы мерцают вразнобой. Слои вырезаны из окна 700..1920 × 680..1250 px */
+#lights {
+  position: absolute;
+  left: 36.458%;
+  top: 35.417%;
+  width: 63.542%;
+  aspect-ratio: 1220 / 570;
+  z-index: 2;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+#lights img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  display: block;
+  filter: drop-shadow(0 0 0.4vmin rgba(255, 190, 235, 0.8));
+  animation: twinkle 2.6s ease-in-out infinite alternate;
+}
+
+#lights img:nth-child(2) {
+  animation-duration: 3.4s;
+  animation-delay: -1.2s;
+}
+
+#lights img:nth-child(3) {
+  animation-duration: 4.1s;
+  animation-delay: -2.5s;
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.05;
+  }
+  to {
+    opacity: 0.9;
+  }
+}
+
+/* Неоновые контуры: размытая копия даёт свечение, оно дышит */
+#lines {
+  z-index: 3;
+  mix-blend-mode: screen;
+  filter: blur(0.35vmin);
+  pointer-events: none;
+  animation: breathe 4.5s ease-in-out infinite alternate;
+}
+
+@keyframes breathe {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 0.8;
+  }
+}
+
+/* Сигнал: яркое пятно ползёт по контурам Даяны к листу, видно только сквозь маску */
+#trace {
+  z-index: 4;
+  mix-blend-mode: screen;
+  filter: brightness(2.2) drop-shadow(0 0 1vmin rgb(140, 250, 255))
+    drop-shadow(0 0 2.5vmin rgb(90, 220, 255));
+  -webkit-mask-image: radial-gradient(
+    circle at var(--tx) var(--ty),
+    #000 0,
+    #000 3%,
+    transparent 10%
+  );
+  mask-image: radial-gradient(circle at var(--tx) var(--ty), #000 0, #000 3%, transparent 10%);
+  opacity: 0;
+  pointer-events: none;
+  animation: trace 12s ease-in-out infinite;
+}
+
+/* Маршрут: волосы → плечо → рука → лист в руке → лист на столе */
+@keyframes trace {
+  0% {
+    --tx: 66.7%;
+    --ty: 11.5%;
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  9% {
+    --tx: 68.8%;
+    --ty: 26%;
+  }
+  14% {
+    --tx: 72.9%;
+    --ty: 32.3%;
+  }
+  19% {
+    --tx: 68.8%;
+    --ty: 39.6%;
+  }
+  25% {
+    --tx: 65.5%;
+    --ty: 49%;
+  }
+  31% {
+    --tx: 60.5%;
+    --ty: 59%;
+  }
+  36% {
+    --tx: 56.3%;
+    --ty: 67.7%;
+  }
+  41% {
+    --tx: 50%;
+    --ty: 70.8%;
+  }
+  47% {
+    --tx: 30.2%;
+    --ty: 76.6%;
+  }
+  52% {
+    --tx: 16.7%;
+    --ty: 82.3%;
+    opacity: 1;
+  }
+  57%,
+  100% {
+    --tx: 16.7%;
+    --ty: 82.3%;
+    opacity: 0;
+  }
+}
+
+.glow {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Лист в руке светится, пока по нему идёт сигнал */
+#paper {
+  background: radial-gradient(
+    18% 7% at 41% 74%,
+    rgba(190, 250, 255, 0.8) 0%,
+    rgba(90, 200, 230, 0.3) 50%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  animation: paper 12s ease-in-out infinite;
+}
+
+@keyframes paper {
+  0%,
+  36% {
+    opacity: 0;
+  }
+  44% {
+    opacity: 1;
+  }
+  54%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* «Штамп»: лист на столе вспыхивает, как от удара печати, и медленно гаснет */
+#stamp {
+  background: radial-gradient(
+    15% 9% at 17% 82%,
+    rgba(210, 255, 255, 0.85) 0%,
+    rgba(110, 220, 240, 0.35) 45%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  animation: stamp 12s infinite;
+}
+
+@keyframes stamp {
+  0%,
+  51% {
+    opacity: 0;
+  }
+  52.5% {
+    opacity: 1;
+  }
+  75%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #lights img,
+  #lines,
+  #trace,
+  .glow {
+    animation: none;
+  }
+}

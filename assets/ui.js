@@ -2,7 +2,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const UI_CONFIG = {
     totalStandardPages: 47, // кол-во стандартных страниц
     // экраны без N.html: ещё не сверстаны или разбиты на N_1..N_3
-    skipPages: [1, 7, 11, 15, 20, 25, 26, 27, 28, 29],
+    skipPages: [1, 7, 11, 15, 20, 26, 28, 29],
     imageExtension: 'png', // формат картинок которые скрипт подсасывает из table-of-content
 
     // концовки открываются только с экрана выбора

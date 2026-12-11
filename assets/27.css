@@ -1,0 +1,124 @@
+/* 27.css — сцена 27: схема плана; по связям бегут импульсы к SPEKTRA */
+
+#overflow-wrapper {
+  isolation: isolate;
+}
+
+/* Камера медленно плывёт над доской — все слои внутри #board двигаются вместе */
+#board {
+  position: absolute;
+  inset: 0;
+  animation: drift 36s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  from {
+    transform: scale(1.02) translate(0.6%, -0.4%);
+  }
+  to {
+    transform: scale(1.07) translate(-1.2%, 0.8%);
+  }
+}
+
+#bg,
+#glow {
+  left: 0;
+  top: 0;
+  width: 100%;
+}
+
+/* Неон: размытая копия светящихся линий — свечение «дышит» */
+#glow {
+  mix-blend-mode: screen;
+  filter: blur(0.4vmin);
+  pointer-events: none;
+  animation: breathe 5s ease-in-out infinite alternate;
+}
+
+@keyframes breathe {
+  from {
+    opacity: 0.3;
+  }
+  to {
+    opacity: 0.75;
+  }
+}
+
+/* Глитч слова SPEKTRA: две копии картинки, полосой из JS, с разъехавшимися каналами */
+.slice {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.slice img,
+#cypher img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  display: block;
+}
+
+#slice-a {
+  filter: drop-shadow(0.5vmin 0 0 rgba(255, 70, 170, 0.8));
+}
+
+#slice-b {
+  filter: drop-shadow(-0.5vmin 0 0 rgba(70, 240, 255, 0.8));
+}
+
+/* Вспышка здания SPEKTRA, когда до него доходит импульс */
+#tower {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: screen;
+  background: radial-gradient(
+    14% 14% at 88% 16%,
+    rgba(200, 255, 255, 0.7) 0%,
+    rgba(100, 220, 240, 0.25) 50%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Значок Сайферия: копия неона, обрезанная по значку, — мигает, когда сигнал проходит через него */
+#cypher {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: screen;
+  clip-path: inset(77.6% 12.5% 9.9% 72.9%);
+  filter: brightness(1.6) drop-shadow(0 0 0.6vmin rgb(130, 245, 255));
+  opacity: 0;
+  pointer-events: none;
+}
+
+#net {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+/* Импульс: короткий штрих, pathLength=100, dasharray «6 100» — штрих в 6% линии */
+#net .pulse {
+  fill: none;
+  stroke: rgb(230, 255, 255);
+  stroke-width: 0.8;
+  stroke-linecap: round;
+  stroke-dasharray: 6 100;
+  stroke-dashoffset: 6;
+  filter: url(#neon);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #board,
+  #glow {
+    animation: none;
+  }
+}
