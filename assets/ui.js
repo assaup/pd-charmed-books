@@ -1,15 +1,14 @@
 document.addEventListener('DOMContentLoaded', function() {
 
     const UI_CONFIG = {
-        totalStandardPages: 12, // кол-во стандартных страниц
+        totalStandardPages: 47, // кол-во стандартных страниц
+        // экраны без N.html: ещё не сверстаны или разбиты на N_1..N_3
+        skipPages: [1, 7, 11, 15, 20, 25, 26, 27, 28, 29],
         imageExtension: 'png', // формат картинок которые скрипт подсасывает из table-of-content
 
-        hiddenPages: ['6_1.html', '6_2.html', '6_3.html'],
+        hiddenPages: [],
         //тут лежат нестандартные страницы (например, когда у вас несколько версий одной страницы должны переключаться скриптом и быть в разных html)
         customPages: [
-            { filename: '6_1.html', label: '6.1', image: 'page-6-1', insertAfter: 6 },
-            { filename: '6_2.html', label: '6.2', image: 'page-6-2', insertAfter: 6 },
-            { filename: '6_3.html', label: '6.3', image: 'page-6-3', insertAfter: 6 },
             { filename: '11_1.html', label: '11.1', image: 'page-11-1', insertAfter: 11 },
             { filename: '11_2.html', label: '11.2', image: 'page-11-2', insertAfter: 11 },
             { filename: '11_3.html', label: '11.3', image: 'page-11-3', insertAfter: 11 },
@@ -18,21 +17,13 @@ document.addEventListener('DOMContentLoaded', function() {
             { filename: '15_3.html', label: '15.3', image: 'page-15-3', insertAfter: 15 },
         ],
         // тут страницы с нестандартными переходами
-        customNavigation: {
-            '6_1.html': { next: '6.html', prev: '6.html' },
-            '6_2.html': { next: '6.html', prev: '6.html' },
-            '6_3.html': { next: '6.html', prev: '6.html' },
-
-        },
+        customNavigation: {},
         //тут страницы на которых нужно выключит навигацию стрелками клавы
-        disabledKeyboardPages: ['6.html'],
+        disabledKeyboardPages: [],
 
         //Тут лежат подсказки
         pageHints: {
-            'index.html': 'Добро пожаловать! Нажмите кнопку "ЧИТАТЬ ДАЛЕЕ", чтобы начать.',
-            '6.html': 'Пройдите все двери чтобы попасть на следующую страницу.',
-
-
+            '0.html': 'Добро пожаловать! Нажмите кнопку "ЧИТАТЬ ДАЛЕЕ", чтобы начать.',
         }
     };
 
@@ -42,7 +33,7 @@ document.addEventListener('DOMContentLoaded', function() {
             .pop()
             .toLowerCase()
             .split('?')[0]
-            .split('#')[0] || 'index.html';
+            .split('#')[0] || '0.html';
     }
 
     function el(tag, classes = '', attrs = {}, children = []) {
@@ -70,15 +61,16 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function getPageId(filename) {
-        if (filename === 'index.html') return 'chapter-one--page-index';
+        if (filename === '0.html') return 'chapter-one--page-index';
         return `chapter-one--page-${filename.replace('.html', '')}`;
     }
 
     function getSortedPages() {
         const pages = [];
-        pages.push({ filename: 'index.html', sortKey: 0, label: '0', image: 'page-index', isIndex: true });
+        pages.push({ filename: '0.html', sortKey: 0, label: '0', image: 'page-index', isIndex: true });
 
         for (let i = 1; i <= UI_CONFIG.totalStandardPages; i++) {
+            if (UI_CONFIG.skipPages.includes(i)) continue;
             pages.push({
                 filename: `${i}.html`,
                 sortKey: i,
@@ -132,9 +124,6 @@ document.addEventListener('DOMContentLoaded', function() {
         toc.appendChild(progressBox);
 
         const content = el('div', 'content', {});
-        content.appendChild(el('div', 'content__chapter', {}, [
-            el('img', 'preview', { draggable: 'false', id: 'chapter-one', src: getImagePath('page-1'), srcset: `${getImagePath('page-1')} 2x` })
-        ]));
 
         pages.forEach(page => {
 
@@ -147,9 +136,11 @@ document.addEventListener('DOMContentLoaded', function() {
         const pageDiv = el('div', `content__page ${isActive ? 'active' : ''}`, {});
 
         pageDiv.appendChild(el('img', 'content__play', { draggable: 'false', src: './svg/UI/tocPlay.svg' }));
-        pageDiv.appendChild(el('span', '', {}, [page.label]));
+        pageDiv.appendChild(el('span', '', {}, [page.isIndex ? 'Пролог' : `Страница ${page.label}`]));
+        // превью из table-of-content; пока картинки нет — не показываем битую иконку
         pageDiv.appendChild(el('img', 'preview', {
-          draggable: 'false', id: getPageId(page.filename), src: getImagePath(page.image), srcset: `${getImagePath(page.image)} 2x`
+          draggable: 'false', id: getPageId(page.filename), src: getImagePath(page.image), srcset: `${getImagePath(page.image)} 2x`,
+          onerror: 'this.remove()'
         }));
 
         link.appendChild(pageDiv);
