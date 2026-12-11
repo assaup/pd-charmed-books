@@ -1,0 +1,141 @@
+/* 7.css — сцена 7: сервисный центр; «всё в порядке», но телефон тихо оживает */
+
+#overflow-wrapper {
+  isolation: isolate;
+}
+
+#bg {
+  left: 0;
+  top: 0;
+  width: 100%;
+}
+
+/* Лампа слева: свет дышит, #lamp-dark гасит его при сбое (из JS) */
+.light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+#lamp-light {
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(9% 4% at 4% 15%, rgba(170, 250, 255, 0.7) 0%, rgba(0, 0, 0, 0) 100%),
+    radial-gradient(26% 30% at 6% 34%, rgba(80, 200, 230, 0.35) 0%, rgba(0, 0, 0, 0) 100%);
+  opacity: 0.6;
+}
+
+#lamp-dark {
+  background: radial-gradient(32% 36% at 6% 30%, rgba(6, 6, 24, 0.65) 0%, rgba(0, 0, 0, 0) 100%);
+  opacity: 0;
+}
+
+/* Пылинки в луче лампы */
+#dust {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+#dust span {
+  position: absolute;
+  width: 0.35%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgb(190, 245, 255);
+  box-shadow: 0 0 0.4vmin rgba(150, 240, 255, 0.9);
+}
+
+/* Пар над кружкой: спрайт 1712..1890 × 1100..1437 px, колышется и тает */
+#steam {
+  left: 89.167%;
+  top: 57.292%;
+  width: 9.271%;
+  mix-blend-mode: screen;
+  transform-origin: 40% 100%;
+  pointer-events: none;
+  animation: steam 6s ease-in-out infinite;
+}
+
+@keyframes steam {
+  0% {
+    opacity: 0.35;
+    transform: translateY(2%) skewX(-3deg) scaleY(0.96);
+  }
+  50% {
+    opacity: 0.75;
+    transform: translateY(-3%) skewX(4deg) scaleY(1.04);
+  }
+  100% {
+    opacity: 0.35;
+    transform: translateY(2%) skewX(-3deg) scaleY(0.96);
+  }
+}
+
+/* Мастер: слой 283..1632 × 40..1563 px. Дышит только увеличением от нижнего края,
+   иначе из-под слоя выглянет он же на фоне */
+#man {
+  position: absolute;
+  left: 14.74%;
+  top: 2.083%;
+  width: 70.26%;
+  aspect-ratio: 1349 / 1523;
+  transform-origin: 50% 100%;
+  pointer-events: none;
+  animation: breathe 4.8s ease-in-out infinite alternate;
+}
+
+#man img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  display: block;
+}
+
+@keyframes breathe {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.006);
+  }
+}
+
+/* Экран телефона (слой 786, 975 px): повёрнутый прямоугольник по углам экрана, вспыхивает из JS */
+#phone-screen {
+  position: absolute;
+  left: 37.287%;
+  top: 61.392%;
+  width: 23.203%;
+  aspect-ratio: 313 / 163;
+  background: linear-gradient(
+    115deg,
+    rgba(60, 200, 230, 0.2),
+    rgba(170, 250, 255, 0.85) 55%,
+    rgba(60, 200, 230, 0.3)
+  );
+  clip-path: polygon(4.3% 70.6%, 55.5% 4.6%, 95.4% 28.8%, 41.5% 95.4%);
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+
+/* Блик в очках — отражение вспышки телефона */
+#glint {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: screen;
+  background: radial-gradient(
+    12% 3% at 53% 27.6%,
+    rgba(180, 250, 255, 0.8) 0%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #steam,
+  #man {
+    animation: none;
+  }
+}
