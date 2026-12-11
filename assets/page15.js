@@ -2,7 +2,7 @@ const canvas = document.getElementById('dust');
 const ctx = canvas.getContext('2d');
 
 const image = new Image();
-image.src = './assets/img/page-15/dots.png';
+image.src = './assets/img/page-15/dots.webp';
 
 let particles = [];
 let width = 0;

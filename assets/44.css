@@ -32,7 +32,7 @@
   position: absolute;
   inset: 0;
   z-index: 3;
-  background: url('./img/page-44/bg.png') 0 0 / 100% 100% no-repeat;
+  background: url('./img/page-44/bg.webp') 0 0 / 100% 100% no-repeat;
   opacity: 0;
   pointer-events: none;
   will-change: transform;
