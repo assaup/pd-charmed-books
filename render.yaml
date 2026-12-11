@@ -1,0 +1,9 @@
+# Render: статический сайт без сборки, обновляется при каждом пуше в main
+services:
+  - type: web
+    runtime: static
+    name: shepot-koda
+    branch: main
+    buildCommand: 'true'
+    staticPublishPath: .
+    autoDeployTrigger: commit
