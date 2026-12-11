@@ -1,20 +1,14 @@
 document.addEventListener('DOMContentLoaded', function () {
   const UI_CONFIG = {
     totalStandardPages: 47, // кол-во стандартных страниц
-    // экраны без N.html: ещё не сверстаны или разбиты на N_1..N_3
-    skipPages: [1, 11, 15, 20, 26, 28, 29],
+    // экраны без N.html: ещё не сверстаны
+    skipPages: [1, 20, 26, 28, 29],
     imageExtension: 'png', // формат картинок которые скрипт подсасывает из table-of-content
 
     // концовки открываются только с экрана выбора
     hiddenPages: ['46.html', '46_2.html', '46_3.html'],
     //тут лежат нестандартные страницы (например, когда у вас несколько версий одной страницы должны переключаться скриптом и быть в разных html)
     customPages: [
-      { filename: '11_1.html', label: '11.1', image: 'page-11-1', insertAfter: 11 },
-      { filename: '11_2.html', label: '11.2', image: 'page-11-2', insertAfter: 11 },
-      { filename: '11_3.html', label: '11.3', image: 'page-11-3', insertAfter: 11 },
-      { filename: '15_1.html', label: '15.1', image: 'page-15-1', insertAfter: 15 },
-      { filename: '15_2.html', label: '15.2', image: 'page-15-2', insertAfter: 15 },
-      { filename: '15_3.html', label: '15.3', image: 'page-15-3', insertAfter: 15 },
       { filename: 'final.html', label: 'Выбор концовки', image: 'page-final', insertAfter: 45 },
       { filename: '46_2.html', label: 'Концовка 2', image: 'page-46-2', insertAfter: 46 },
       { filename: '46_3.html', label: 'Концовка 3', image: 'page-46-3', insertAfter: 46 },
