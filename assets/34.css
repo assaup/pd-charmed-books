@@ -28,10 +28,12 @@
   position: absolute;
   inset: 0;
   z-index: 3;
-  background: radial-gradient(4.5% 4.5% at 35.5% 42.5%,
-      rgba(190, 250, 255, 0.95) 0%,
-      rgba(100, 220, 240, 0.45) 45%,
-      rgba(0, 0, 0, 0) 100%);
+  background: radial-gradient(
+    4.5% 4.5% at 35.5% 42.5%,
+    rgba(190, 250, 255, 0.95) 0%,
+    rgba(100, 220, 240, 0.45) 45%,
+    rgba(0, 0, 0, 0) 100%
+  );
   mix-blend-mode: screen;
   opacity: 0.2;
   pointer-events: none;
@@ -74,20 +76,43 @@
 
 /* Импульс пробегает линию за первые 55% цикла, остальное — пауза */
 @keyframes ecg-run {
-  0%   { stroke-dashoffset: 18;   opacity: 1; }
-  55%  { stroke-dashoffset: -100; opacity: 1; }
-  56%  { opacity: 0; }
-  100% { stroke-dashoffset: -100; opacity: 0; }
+  0% {
+    stroke-dashoffset: 18;
+    opacity: 1;
+  }
+  55% {
+    stroke-dashoffset: -100;
+    opacity: 1;
+  }
+  56% {
+    opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
 }
 
 /* Двойной удар «тук-тук», как у настоящего пульса */
 @keyframes heartbeat {
-  0%   { opacity: 0.2; }
-  8%   { opacity: 0.9; }
-  16%  { opacity: 0.35; }
-  24%  { opacity: 0.75; }
-  45%  { opacity: 0.2; }
-  100% { opacity: 0.2; }
+  0% {
+    opacity: 0.2;
+  }
+  8% {
+    opacity: 0.9;
+  }
+  16% {
+    opacity: 0.35;
+  }
+  24% {
+    opacity: 0.75;
+  }
+  45% {
+    opacity: 0.2;
+  }
+  100% {
+    opacity: 0.2;
+  }
 }
 
 /* Уменьшение анимации в системе — всё стоит */

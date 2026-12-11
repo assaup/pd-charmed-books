@@ -1,6 +1,6 @@
 (function () {
-  const wrapper = document.querySelector(".glitch__wrapper");
-  const original = wrapper.querySelector(".glitch");
+  const wrapper = document.querySelector('.glitch__wrapper');
+  const original = wrapper.querySelector('.glitch');
 
   let items = []; // массив клонов
   let offset = 0; // накопленный сдвиг вверх
@@ -20,7 +20,7 @@
       const needed = Math.ceil(wrapper.offsetHeight / h) + 1;
 
       // ставим оригинал первым
-      original.style.top = "0px";
+      original.style.top = '0px';
       items.push(original);
 
       for (let i = 1; i < needed; i++) {
@@ -34,7 +34,7 @@
     };
 
     if (original.complete) init();
-    else original.addEventListener("load", init, { once: true });
+    else original.addEventListener('load', init, { once: true });
   }
 
   function tick() {
@@ -61,7 +61,7 @@
 
   // пересборка при изменении размера окна
   let resizeTimer;
-  window.addEventListener("resize", () => {
+  window.addEventListener('resize', () => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(build, 150);
   });

@@ -28,7 +28,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // «Кто ты, такой?!» → «кто ты такой»
   function normalize(text) {
-    return text.toLowerCase()
+    return text
+      .toLowerCase()
       .replace(/ё/g, 'е')
       .replace(/[^а-яa-z\s]/g, ' ')
       .replace(/\s+/g, ' ')
@@ -80,7 +81,11 @@ document.addEventListener('DOMContentLoaded', function () {
   function startListening() {
     setListening(true);
     status.textContent = 'Говорите…';
-    try { recognition.start(); } catch (e) { /* уже запущено */ }
+    try {
+      recognition.start();
+    } catch (e) {
+      /* уже запущено */
+    }
   }
 
   function stopListening() {
@@ -95,8 +100,8 @@ document.addEventListener('DOMContentLoaded', function () {
   } else {
     recognition = new SR();
     recognition.lang = 'ru-RU';
-    recognition.continuous = true;      // не останавливаться после первой фразы
-    recognition.interimResults = true;  // ловить фразу, не дожидаясь паузы
+    recognition.continuous = true; // не останавливаться после первой фразы
+    recognition.interimResults = true; // ловить фразу, не дожидаясь паузы
 
     recognition.onresult = function (e) {
       // Фраза может прийти частями («кто ты» + «такой»), поэтому склеиваем всё
@@ -123,7 +128,11 @@ document.addEventListener('DOMContentLoaded', function () {
     // Браузер сам обрывает распознавание после тишины — перезапускаем
     recognition.onend = function () {
       if (listening && !revealed) {
-        try { recognition.start(); } catch (e) { setListening(false); }
+        try {
+          recognition.start();
+        } catch (e) {
+          setListening(false);
+        }
       }
     };
 

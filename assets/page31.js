@@ -9,39 +9,51 @@ document.addEventListener('DOMContentLoaded', function () {
   'use strict';
 
   // Конфигурация
-  var DURATION = 10000;        // сколько длится «растворение мира», мс
-  var INITIAL_DELAY = 800;     // пауза перед стартом, мс
-  var BREATH_PERIOD = 6000;    // период дыхания камеры, мс
-  var HALO_PERIOD = 4700;      // период пульса света за спиной, мс
-  var SWAY_PERIOD = 9000;      // период покачивания пылинок, мс
+  var DURATION = 10000; // сколько длится «растворение мира», мс
+  var INITIAL_DELAY = 800; // пауза перед стартом, мс
+  var BREATH_PERIOD = 6000; // период дыхания камеры, мс
+  var HALO_PERIOD = 4700; // период пульса света за спиной, мс
+  var SWAY_PERIOD = 9000; // период покачивания пылинок, мс
 
   // Окна прогресса: что в какой отрезок [0..1] происходит
   var W_WARMTH = [0.15, 0.75]; // разгорается тепло объятия
-  var W_VIGNETTE = [0.30, 1.00]; // края темнеют, мир уходит
+  var W_VIGNETTE = [0.3, 1.0]; // края темнеют, мир уходит
 
   // Амплитуды
-  var CAM_SCALE = 1.06;        // наезд на лицо Даяны
-  var BREATH_SCALE = 0.005;    // дыхание камеры
-  var HALO_START = 0.25;       // свет за спиной в начале
-  var HALO_END = 0.45;         // и в конце
-  var HALO_PULSE = 0.08;       // размах пульса
-  var WARMTH_MAX = 0.60;       // предельное тепло объятия
-  var VIGNETTE_MAX = 0.75;     // предельное затемнение краёв
-  var MOTES_MAX = 0.85;        // яркость пылинок
-  var SWAY = 0.6;              // покачивание пылинок, % от ширины сцены
+  var CAM_SCALE = 1.06; // наезд на лицо Даяны
+  var BREATH_SCALE = 0.005; // дыхание камеры
+  var HALO_START = 0.25; // свет за спиной в начале
+  var HALO_END = 0.45; // и в конце
+  var HALO_PULSE = 0.08; // размах пульса
+  var WARMTH_MAX = 0.6; // предельное тепло объятия
+  var VIGNETTE_MAX = 0.75; // предельное затемнение краёв
+  var MOTES_MAX = 0.85; // яркость пылинок
+  var SWAY = 0.6; // покачивание пылинок, % от ширины сцены
 
   // Утилиты, переносятся в любой pageN.js
   var TWO_PI = Math.PI * 2;
 
-  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
-  function mix(a, b, t) { return a + (b - a) * t; }
+  function clamp(v, a, b) {
+    return Math.max(a, Math.min(b, v));
+  }
+  function mix(a, b, t) {
+    return a + (b - a) * t;
+  }
 
   // Локальный прогресс 0..1 внутри окна w — чтобы слои включались по очереди
-  function seg(p, w) { return clamp((p - w[0]) / (w[1] - w[0]), 0, 1); }
+  function seg(p, w) {
+    return clamp((p - w[0]) / (w[1] - w[0]), 0, 1);
+  }
 
-  function easeInOut(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
-  function wave(t, period) { return Math.sin(t * TWO_PI / period); }
+  function easeInOut(t) {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+  function easeOut(t) {
+    return 1 - Math.pow(1 - t, 3);
+  }
+  function wave(t, period) {
+    return Math.sin((t * TWO_PI) / period);
+  }
 
   // Элементы сцены
   var bg = document.getElementById('bg');
@@ -58,7 +70,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var warmT = easeOut(seg(p, W_WARMTH));
     var vigT = easeInOut(seg(p, W_VIGNETTE));
 
-    var breath = (wave(t, BREATH_PERIOD) + 1) / 2;   // 0..1
+    var breath = (wave(t, BREATH_PERIOD) + 1) / 2; // 0..1
     var scale = mix(1, CAM_SCALE, cam) * (1 + breath * BREATH_SCALE);
 
     // Картинка и свет на ней — одна глубина, значит один transform
@@ -67,7 +79,10 @@ document.addEventListener('DOMContentLoaded', function () {
     if (bg) bg.style.transform = camTransform;
     if (halo) {
       halo.style.transform = camTransform;
-      halo.style.opacity = (mix(HALO_START, HALO_END, cam) + wave(t, HALO_PERIOD) * HALO_PULSE).toFixed(3);
+      halo.style.opacity = (
+        mix(HALO_START, HALO_END, cam) +
+        wave(t, HALO_PERIOD) * HALO_PULSE
+      ).toFixed(3);
     }
     if (warmth) {
       warmth.style.transform = camTransform;
@@ -113,7 +128,9 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  window.debugFrame = function (p) { drawFrame(clamp(p, 0, 1), performance.now()); };
+  window.debugFrame = function (p) {
+    drawFrame(clamp(p, 0, 1), performance.now());
+  };
 
   init();
 });

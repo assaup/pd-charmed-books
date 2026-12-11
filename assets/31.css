@@ -23,10 +23,12 @@
   position: absolute;
   inset: 0;
   z-index: 3;
-  background: radial-gradient(14% 22% at 71% 30%,
-      rgba(175, 245, 255, 0.90) 0%,
-      rgba(120, 205, 255, 0.35) 45%,
-      rgba(0, 0, 0, 0) 100%);
+  background: radial-gradient(
+    14% 22% at 71% 30%,
+    rgba(175, 245, 255, 0.9) 0%,
+    rgba(120, 205, 255, 0.35) 45%,
+    rgba(0, 0, 0, 0) 100%
+  );
   mix-blend-mode: screen;
   opacity: 0;
   pointer-events: none;
@@ -37,10 +39,12 @@
   position: absolute;
   inset: 0;
   z-index: 4;
-  background: radial-gradient(36% 32% at 50% 50%,
-      rgba(255, 150, 195, 0.55) 0%,
-      rgba(225, 105, 170, 0.22) 50%,
-      rgba(0, 0, 0, 0) 100%);
+  background: radial-gradient(
+    36% 32% at 50% 50%,
+    rgba(255, 150, 195, 0.55) 0%,
+    rgba(225, 105, 170, 0.22) 50%,
+    rgba(0, 0, 0, 0) 100%
+  );
   mix-blend-mode: screen;
   opacity: 0;
   pointer-events: none;
@@ -73,21 +77,23 @@
   background-size: 100% 50%;
   background-image:
     radial-gradient(0.6% 0.6% at 64% 12%, rgba(210, 245, 255, 0.95), rgba(0, 0, 0, 0) 70%),
-    radial-gradient(0.4% 0.4% at 71% 27%, rgba(230, 250, 255, 0.90), rgba(0, 0, 0, 0) 70%),
-    radial-gradient(0.8% 0.8% at 79% 19%, rgba(190, 235, 255, 0.70), rgba(0, 0, 0, 0) 70%),
+    radial-gradient(0.4% 0.4% at 71% 27%, rgba(230, 250, 255, 0.9), rgba(0, 0, 0, 0) 70%),
+    radial-gradient(0.8% 0.8% at 79% 19%, rgba(190, 235, 255, 0.7), rgba(0, 0, 0, 0) 70%),
     radial-gradient(0.5% 0.5% at 68% 44%, rgba(220, 245, 255, 0.85), rgba(0, 0, 0, 0) 70%),
-    radial-gradient(0.3% 0.3% at 75% 53%, rgba(240, 250, 255, 0.90), rgba(0, 0, 0, 0) 70%),
-    radial-gradient(0.7% 0.7% at 83% 38%, rgba(200, 240, 255, 0.60), rgba(0, 0, 0, 0) 70%),
-    radial-gradient(0.4% 0.4% at 60% 63%, rgba(225, 245, 255, 0.80), rgba(0, 0, 0, 0) 70%),
-    radial-gradient(0.6% 0.6% at 73% 76%, rgba(210, 240, 255, 0.70), rgba(0, 0, 0, 0) 70%),
-    radial-gradient(0.3% 0.3% at 80% 88%, rgba(240, 250, 255, 0.90), rgba(0, 0, 0, 0) 70%),
+    radial-gradient(0.3% 0.3% at 75% 53%, rgba(240, 250, 255, 0.9), rgba(0, 0, 0, 0) 70%),
+    radial-gradient(0.7% 0.7% at 83% 38%, rgba(200, 240, 255, 0.6), rgba(0, 0, 0, 0) 70%),
+    radial-gradient(0.4% 0.4% at 60% 63%, rgba(225, 245, 255, 0.8), rgba(0, 0, 0, 0) 70%),
+    radial-gradient(0.6% 0.6% at 73% 76%, rgba(210, 240, 255, 0.7), rgba(0, 0, 0, 0) 70%),
+    radial-gradient(0.3% 0.3% at 80% 88%, rgba(240, 250, 255, 0.9), rgba(0, 0, 0, 0) 70%),
     radial-gradient(0.5% 0.5% at 66% 94%, rgba(215, 245, 255, 0.75), rgba(0, 0, 0, 0) 70%);
   animation: motes-rise 26s linear infinite;
   will-change: transform;
 }
 
 @keyframes motes-rise {
-  to { transform: translateY(-50%); }
+  to {
+    transform: translateY(-50%);
+  }
 }
 
 /* Виньетка: прозрачный центр на героях, тёмные края.
@@ -96,10 +102,12 @@
   position: absolute;
   inset: 0;
   z-index: 6;
-  background: radial-gradient(62% 62% at 50% 45%,
-      rgba(0, 0, 0, 0) 45%,
-      rgba(10, 5, 28, 0.55) 80%,
-      rgba(10, 5, 28, 0.85) 100%);
+  background: radial-gradient(
+    62% 62% at 50% 45%,
+    rgba(0, 0, 0, 0) 45%,
+    rgba(10, 5, 28, 0.55) 80%,
+    rgba(10, 5, 28, 0.85) 100%
+  );
   opacity: 0;
   pointer-events: none;
 }

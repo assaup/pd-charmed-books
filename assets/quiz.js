@@ -24,9 +24,14 @@ document.addEventListener('DOMContentLoaded', function () {
       item.setAttribute('role', 'radio');
       item.setAttribute('aria-checked', 'false');
       item.tabIndex = 0;
-      item.addEventListener('click', function () { select(item); });
+      item.addEventListener('click', function () {
+        select(item);
+      });
       item.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(item); }
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          select(item);
+        }
       });
     });
   });

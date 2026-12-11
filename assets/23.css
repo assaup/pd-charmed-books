@@ -15,9 +15,15 @@
   top: 0;
   width: 100%;
 }
-#bg   { z-index: 2; }
-#pink { z-index: 3; }
-#cyan { z-index: 4; }
+#bg {
+  z-index: 2;
+}
+#pink {
+  z-index: 3;
+}
+#cyan {
+  z-index: 4;
+}
 
 /* Прозрачность обоих слоёв каждый кадр задаёт page23.js */
 #pink,

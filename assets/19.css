@@ -23,13 +23,13 @@
   inset: 0;
   z-index: 3;
   background:
-    radial-gradient(9% 10% at 24% 53%,
+    radial-gradient(
+      9% 10% at 24% 53%,
       rgba(200, 255, 255, 0.95) 0%,
       rgba(90, 230, 240, 0.55) 45%,
-      rgba(0, 0, 0, 0) 100%),
-    radial-gradient(34% 22% at 38% 44%,
-      rgba(80, 220, 235, 0.35) 0%,
-      rgba(0, 0, 0, 0) 100%);
+      rgba(0, 0, 0, 0) 100%
+    ),
+    radial-gradient(34% 22% at 38% 44%, rgba(80, 220, 235, 0.35) 0%, rgba(0, 0, 0, 0) 100%);
   mix-blend-mode: screen;
   opacity: 0;
   pointer-events: none;
@@ -48,7 +48,7 @@
 
 #pixels rect {
   fill: rgb(215, 255, 255);
-  shape-rendering: crispEdges;   /* пиксели — с острыми краями */
+  shape-rendering: crispEdges; /* пиксели — с острыми краями */
 }
 
 /* Без isolate screen смешивался бы с фоном страницы, а не с картинкой */

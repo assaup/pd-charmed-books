@@ -48,7 +48,9 @@
   pointer-events: none;
 }
 
-#hand { z-index: 4; }
+#hand {
+  z-index: 4;
+}
 
 /* Тень: силуэт руки, ложится на лист и подпись */
 #hand-shadow {
@@ -74,10 +76,12 @@
   position: absolute;
   inset: 0;
   z-index: 5;
-  background: radial-gradient(70% 70% at 58% 50%,
-      rgba(0, 0, 0, 0) 50%,
-      rgba(10, 8, 34, 0.55) 85%,
-      rgba(10, 8, 34, 0.85) 100%);
+  background: radial-gradient(
+    70% 70% at 58% 50%,
+    rgba(0, 0, 0, 0) 50%,
+    rgba(10, 8, 34, 0.55) 85%,
+    rgba(10, 8, 34, 0.85) 100%
+  );
   opacity: 0;
   pointer-events: none;
 }

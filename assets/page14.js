@@ -20,9 +20,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // Плавное движение с замедлением в конце
   function easeInOut(t) {
-    return t < 0.5
-      ? 4 * t * t * t
-      : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   }
 
   /*
@@ -67,8 +65,7 @@ document.addEventListener('DOMContentLoaded', function () {
      */
     var y = -distance + distance * easedProgress;
 
-    billboard.style.transform =
-      'translateY(' + y.toFixed(2) + 'px)';
+    billboard.style.transform = 'translateY(' + y.toFixed(2) + 'px)';
   }
 
   function startAnimation() {
@@ -99,10 +96,7 @@ document.addEventListener('DOMContentLoaded', function () {
   drawFrame(0);
 
   // Если пользователь отключил анимации
-  if (
-    window.matchMedia &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  ) {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     drawFrame(1);
     return;
   }

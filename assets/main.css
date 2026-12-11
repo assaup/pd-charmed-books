@@ -7,11 +7,11 @@
 /* ---------- 0. Переменные (цвета) ---------- */
 :root {
   /* Фон */
-  --color-bg: rgba(11, 8, 36, 1);          /* тёмно-синий фон книги */
+  --color-bg: rgba(11, 8, 36, 1); /* тёмно-синий фон книги */
 
   /* Текст */
-  --color-text: rgba(255, 255, 255, 1);    /* основной белый текст */
-  --color-text-dark: #000;                 /* тёмный текст (fallback #notify) */
+  --color-text: rgba(255, 255, 255, 1); /* основной белый текст */
+  --color-text-dark: #000; /* тёмный текст (fallback #notify) */
 
   /* Уведомление */
   --color-notify-bg: rgba(229, 229, 236, 0.5);
@@ -54,17 +54,21 @@ a {
   background-color: transparent;
   -webkit-text-decoration-skip: objects;
 }
-b, strong {
+b,
+strong {
   font-weight: bolder;
 }
-code, kbd, samp {
+code,
+kbd,
+samp {
   font-family: monospace, monospace;
   font-size: 1em;
 }
 small {
   font-size: 80%;
 }
-sub, sup {
+sub,
+sup {
   font-size: 75%;
   line-height: 0;
   position: relative;
@@ -82,13 +86,18 @@ img {
 svg:not(:root) {
   overflow: hidden;
 }
-button, input, optgroup, select, textarea {
+button,
+input,
+optgroup,
+select,
+textarea {
   font-family: sans-serif;
   font-size: 100%;
   line-height: 1.15;
   margin: 0;
 }
-[type="checkbox"], [type="radio"] {
+[type='checkbox'],
+[type='radio'] {
   box-sizing: border-box;
   padding: 0;
 }
@@ -98,65 +107,75 @@ button, input, optgroup, select, textarea {
 
 /* ---------- 2. Шрифты ---------- */
 @font-face {
-  font-family: "Montserrat Alternates";
-  src: url("../fonts/MontserratAlternates-Regular.ttf") format("truetype");
+  font-family: 'Montserrat Alternates';
+  src: url('../fonts/MontserratAlternates-Regular.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
 }
 @font-face {
-  font-family: "Montserrat Alternates";
-  src: url("../fonts/MontserratAlternates-SemiBold.ttf") format("truetype");
+  font-family: 'Montserrat Alternates';
+  src: url('../fonts/MontserratAlternates-SemiBold.ttf') format('truetype');
   font-weight: 600;
   font-style: normal;
 }
 @font-face {
-  font-family: "Montserrat Alternates";
-  src: url("../fonts/MontserratAlternates-Bold.ttf") format("truetype");
+  font-family: 'Montserrat Alternates';
+  src: url('../fonts/MontserratAlternates-Bold.ttf') format('truetype');
   font-weight: 700;
   font-style: normal;
 }
 @font-face {
-  font-family: "PT Astra Sans";
-  src: local("PT Astra Sans Regular"), local("PT Astra Sans-Regular"),
-       url("../fonts/pt-astra-sans_regular.woff2") format("woff2"),
-       url("../fonts/pt-astra-sans_regular.woff") format("woff"),
-       url("../fonts/pt-astra-sans_regular.ttf") format("truetype");
+  font-family: 'PT Astra Sans';
+  src:
+    local('PT Astra Sans Regular'),
+    local('PT Astra Sans-Regular'),
+    url('../fonts/pt-astra-sans_regular.woff2') format('woff2'),
+    url('../fonts/pt-astra-sans_regular.woff') format('woff'),
+    url('../fonts/pt-astra-sans_regular.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
 }
 @font-face {
-  font-family: "PT Astra Sans";
-  src: local("PT Astra Sans Bold"), local("PT Astra Sans-Bold"),
-       url("../fonts/pt-astra-sans_bold.woff2") format("woff2"),
-       url("../fonts/pt-astra-sans_bold.woff") format("woff"),
-       url("../fonts/pt-astra-sans_bold.ttf") format("truetype");
+  font-family: 'PT Astra Sans';
+  src:
+    local('PT Astra Sans Bold'),
+    local('PT Astra Sans-Bold'),
+    url('../fonts/pt-astra-sans_bold.woff2') format('woff2'),
+    url('../fonts/pt-astra-sans_bold.woff') format('woff'),
+    url('../fonts/pt-astra-sans_bold.ttf') format('truetype');
   font-weight: 700;
   font-style: normal;
 }
 @font-face {
-  font-family: "PT Astra Serif";
-  src: local("PT Astra Serif Regular"), local("PT Astra Serif-Regular"),
-       url("../fonts/pt-astra-serif_regular.woff2") format("woff2"),
-       url("../fonts/pt-astra-serif_regular.woff") format("woff"),
-       url("../fonts/pt-astra-serif_regular.ttf") format("truetype");
+  font-family: 'PT Astra Serif';
+  src:
+    local('PT Astra Serif Regular'),
+    local('PT Astra Serif-Regular'),
+    url('../fonts/pt-astra-serif_regular.woff2') format('woff2'),
+    url('../fonts/pt-astra-serif_regular.woff') format('woff'),
+    url('../fonts/pt-astra-serif_regular.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
 }
 @font-face {
-  font-family: "PT Astra Serif";
-  src: local("PT Astra Serif Italic"), local("PT Astra Serif-Italic"),
-       url("../fonts/pt-astra-serif_italic.woff2") format("woff2"),
-       url("../fonts/pt-astra-serif_italic.woff") format("woff"),
-       url("../fonts/pt-astra-serif_italic.ttf") format("truetype");
+  font-family: 'PT Astra Serif';
+  src:
+    local('PT Astra Serif Italic'),
+    local('PT Astra Serif-Italic'),
+    url('../fonts/pt-astra-serif_italic.woff2') format('woff2'),
+    url('../fonts/pt-astra-serif_italic.woff') format('woff'),
+    url('../fonts/pt-astra-serif_italic.ttf') format('truetype');
   font-weight: 400;
   font-style: italic;
 }
 @font-face {
-  font-family: "Open Sans";
-  src: local("Open Sans Regular"), local("Open Sans-Regular"),
-       url("../fonts/OpenSans-Regular.woff2") format("woff2"),
-       url("../fonts/OpenSans-Regular.woff") format("woff"),
-       url("../fonts/OpenSans-Regular.ttf") format("truetype");
+  font-family: 'Open Sans';
+  src:
+    local('Open Sans Regular'),
+    local('Open Sans-Regular'),
+    url('../fonts/OpenSans-Regular.woff2') format('woff2'),
+    url('../fonts/OpenSans-Regular.woff') format('woff'),
+    url('../fonts/OpenSans-Regular.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
 }
@@ -178,7 +197,7 @@ body {
   height: 100vh;
   background: var(--color-bg);
   overflow: hidden;
-  font-family: "Montserrat Alternates", Arial, sans-serif;
+  font-family: 'Montserrat Alternates', Arial, sans-serif;
 }
 
 #notify {
@@ -187,7 +206,7 @@ body {
   right: 0;
   z-index: 5;
   color: var(--bk-text, var(--color-text-dark));
-  font-family: "Golos", sans-serif;
+  font-family: 'Golos', sans-serif;
   line-height: 120%;
   background: var(--color-notify-bg);
   pointer-events: none;
@@ -236,7 +255,7 @@ main::-webkit-scrollbar {
   flex-direction: column;
   align-items: center;
   padding: calc(40px + 56 * ((100vw - 767px) / (1920 - 767)));
-  background-color: var(--color-bg)
+  background-color: var(--color-bg);
 }
 #textbox h1 {
   margin-bottom: 30px;
@@ -262,7 +281,6 @@ main::-webkit-scrollbar {
   font-size: calc(14px + 8 * ((100vw - 767px) / (1920 - 767)));
   line-height: 1.6;
   color: var(--color-text);
-
 
   -webkit-hyphens: auto;
   -webkit-hyphenate-limit-before: 3;
@@ -295,8 +313,8 @@ main::-webkit-scrollbar {
 }
 #textbox .quiz ul {
   margin: 0;
-  padding-left: 0;             /* без отступа списка: блок вровень с абзацами */
-  list-style: none;            /* маркер — буквы А/Б/В в тексте пункта */
+  padding-left: 0; /* без отступа списка: блок вровень с абзацами */
+  list-style: none; /* маркер — буквы А/Б/В в тексте пункта */
 }
 #textbox .quiz h2 {
   margin: 0 0 12px;
@@ -372,12 +390,22 @@ main::-webkit-scrollbar {
   border-color: var(--color-loader-ring) transparent transparent transparent;
   animation: lds-ring 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
 }
-.lds-ring div:nth-child(1) { animation-delay: -0.45s; }
-.lds-ring div:nth-child(2) { animation-delay: -0.3s; }
-.lds-ring div:nth-child(3) { animation-delay: -0.15s; }
+.lds-ring div:nth-child(1) {
+  animation-delay: -0.45s;
+}
+.lds-ring div:nth-child(2) {
+  animation-delay: -0.3s;
+}
+.lds-ring div:nth-child(3) {
+  animation-delay: -0.15s;
+}
 @keyframes lds-ring {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
 }
 
 /* ---------- 8. Адаптивность ---------- */

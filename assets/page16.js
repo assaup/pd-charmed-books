@@ -11,19 +11,21 @@ document.addEventListener('DOMContentLoaded', function () {
   'use strict';
 
   // Конфигурация
-  var MAX_VOLUME = 0.6;               // громкость после нарастания, 0…1
-  var FADE_IN = 2500;                 // нарастание, мс
-  var FADE_OUT = 2000;                // затухание, мс
+  var MAX_VOLUME = 0.6; // громкость после нарастания, 0…1
+  var FADE_IN = 2500; // нарастание, мс
+  var FADE_OUT = 2000; // затухание, мс
 
   var music = document.getElementById('music');
   var btn = document.getElementById('music-btn');
-  var trigger = document.querySelector('#textbox .quiz');   // первый квиз
+  var trigger = document.querySelector('#textbox .quiz'); // первый квиз
   if (!music || !trigger) return;
 
-  var inZone = false;                 // квиз ещё ниже экрана
+  var inZone = false; // квиз ещё ниже экрана
   var fadeTimer = null;
 
-  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function clamp(v, a, b) {
+    return Math.max(a, Math.min(b, v));
+  }
 
   // Плавно ведёт громкость к target за duration мс (кривая ease-in-out).
   // done вызывается, когда громкость дошла до цели.
@@ -54,15 +56,17 @@ document.addEventListener('DOMContentLoaded', function () {
 
     var played = music.play();
     if (played && played.catch) {
-      played.then(function () {
-        btn.hidden = true;
-        // Пока запускалось, читатель мог уже долистать до квиза
-        if (shouldPlay()) fadeTo(MAX_VOLUME, FADE_IN);
-        else fadeOut();
-      }).catch(function () {
-        // Автозапуск запрещён — ждём действия пользователя
-        btn.hidden = false;
-      });
+      played
+        .then(function () {
+          btn.hidden = true;
+          // Пока запускалось, читатель мог уже долистать до квиза
+          if (shouldPlay()) fadeTo(MAX_VOLUME, FADE_IN);
+          else fadeOut();
+        })
+        .catch(function () {
+          // Автозапуск запрещён — ждём действия пользователя
+          btn.hidden = false;
+        });
     } else {
       fadeTo(MAX_VOLUME, FADE_IN);
     }
@@ -71,7 +75,9 @@ document.addEventListener('DOMContentLoaded', function () {
   function fadeOut() {
     btn.hidden = true;
     if (music.paused) return;
-    fadeTo(0, FADE_OUT, function () { music.pause(); });
+    fadeTo(0, FADE_OUT, function () {
+      music.pause();
+    });
   }
 
   function update() {

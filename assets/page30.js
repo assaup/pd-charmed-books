@@ -9,34 +9,40 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // Качка: медленное покачивание на подвеске плюс мелкая дрожь от асфальта.
   // Всё в % от размера сцены, при 900 px это доли пикселя
-  var SWAY_X = 0.10;
+  var SWAY_X = 0.1;
   var SWAY_Y = 0.08;
-  var SWAY_PERIOD_X = 8800;           // мс
+  var SWAY_PERIOD_X = 8800; // мс
   var SWAY_PERIOD_Y = 11900;
   var BUZZ = 0.035;
-  var BUZZ_PERIOD = 88;               // мс
-  var BASE_SCALE = 1.02;              // запас, чтобы при качке не вылезли края
+  var BUZZ_PERIOD = 88; // мс
+  var BASE_SCALE = 1.02; // запас, чтобы при качке не вылезли края
 
   // Свет
-  var ROAD_OPACITY = 0.85;            // яркость огней за стеклом
-  var DASH_BASE = 0.22;               // свечение экрана панели
+  var ROAD_OPACITY = 0.85; // яркость огней за стеклом
+  var DASH_BASE = 0.22; // свечение экрана панели
   var DASH_PULSE = 0.08;
-  var DASH_PERIOD = 2400;             // мс
+  var DASH_PERIOD = 2400; // мс
 
   // Фары встречных машин
-  var SWEEP_MAX = 1;                  // яркость полосы
-  var SWEEP_GAP_MIN = 4000;           // пауза между машинами, мс
+  var SWEEP_MAX = 1; // яркость полосы
+  var SWEEP_GAP_MIN = 4000; // пауза между машинами, мс
   var SWEEP_GAP_MAX = 9000;
-  var SWEEP_DUR_MIN = 800;            // сколько идёт одна вспышка, мс
+  var SWEEP_DUR_MIN = 800; // сколько идёт одна вспышка, мс
   var SWEEP_DUR_MAX = 1400;
-  var SWEEP_TRAVEL = 130;             // размах полосы, % от её ширины
+  var SWEEP_TRAVEL = 130; // размах полосы, % от её ширины
 
   // Утилиты, переносятся в любой pageN.js
   var TWO_PI = Math.PI * 2;
 
-  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
-  function mix(a, b, t) { return a + (b - a) * t; }
-  function rand(a, b) { return a + Math.random() * (b - a); }
+  function clamp(v, a, b) {
+    return Math.max(a, Math.min(b, v));
+  }
+  function mix(a, b, t) {
+    return a + (b - a) * t;
+  }
+  function rand(a, b) {
+    return a + Math.random() * (b - a);
+  }
 
   // Элементы сцены
   var bg = document.getElementById('bg');
@@ -50,23 +56,24 @@ document.addEventListener('DOMContentLoaded', function () {
   function drawFrame(t) {
     // Две синусоиды разной длины вместо одной: ровный период читался бы
     // как механическое колебание, а не как дорога
-    var x = Math.sin(t * TWO_PI / SWAY_PERIOD_X) * SWAY_X +
-      Math.sin(t * TWO_PI / BUZZ_PERIOD) * BUZZ;
-    var y = Math.cos(t * TWO_PI / SWAY_PERIOD_Y) * SWAY_Y +
-      Math.sin(t * TWO_PI / (BUZZ_PERIOD * 1.6)) * BUZZ * 0.7;
+    var x =
+      Math.sin((t * TWO_PI) / SWAY_PERIOD_X) * SWAY_X + Math.sin((t * TWO_PI) / BUZZ_PERIOD) * BUZZ;
+    var y =
+      Math.cos((t * TWO_PI) / SWAY_PERIOD_Y) * SWAY_Y +
+      Math.sin((t * TWO_PI) / (BUZZ_PERIOD * 1.6)) * BUZZ * 0.7;
 
     // Картинка и привязанные к ней слои качаются вместе, иначе свет
     // «отклеится» от экрана панели и от стекла
     var shake =
-      'translate(' + x.toFixed(3) + '%, ' + y.toFixed(3) + '%) ' +
-      'scale(' + BASE_SCALE + ')';
+      'translate(' + x.toFixed(3) + '%, ' + y.toFixed(3) + '%) ' + 'scale(' + BASE_SCALE + ')';
 
     if (bg) bg.style.transform = shake;
     if (road) road.style.transform = shake;
     if (dash) {
       dash.style.transform = shake;
-      dash.style.opacity =
-        (DASH_BASE + Math.sin(t * TWO_PI / DASH_PERIOD) * DASH_PULSE).toFixed(3);
+      dash.style.opacity = (DASH_BASE + Math.sin((t * TWO_PI) / DASH_PERIOD) * DASH_PULSE).toFixed(
+        3,
+      );
     }
   }
 
@@ -85,7 +92,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function startSweep(now) {
     sweepStart = now;
     sweepDur = rand(SWEEP_DUR_MIN, SWEEP_DUR_MAX);
-    sweepDir = Math.random() < 0.75 ? 1 : -1;   // чаще слева направо
+    sweepDir = Math.random() < 0.75 ? 1 : -1; // чаще слева направо
   }
 
   function updateSweep(now) {
@@ -129,7 +136,9 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  window.debugSweep = function () { startSweep(performance.now()); };
+  window.debugSweep = function () {
+    startSweep(performance.now());
+  };
 
   init();
 });

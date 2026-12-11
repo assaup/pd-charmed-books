@@ -3,11 +3,11 @@
    оба эффекта зациклены и не должны заканчиваться
    ========================================================================== */
 
-document.addEventListener("DOMContentLoaded", function () {
-  "use strict";
+document.addEventListener('DOMContentLoaded', function () {
+  'use strict';
 
-  var lampGlow = document.getElementById("lamp-glow");
-  var dustDots = document.querySelectorAll(".dust-dot");
+  var lampGlow = document.getElementById('lamp-glow');
+  var dustDots = document.querySelectorAll('.dust-dot');
 
   /* ===== Мигание лампы ===== */
   var FLICKER_BASE = 1; // средняя яркость
@@ -44,10 +44,7 @@ document.addEventListener("DOMContentLoaded", function () {
   /* ===== Цикл ===== */
   function loop(now) {
     if (lampGlow) {
-      lampGlow.style.opacity = Math.max(
-        0,
-        Math.min(1, flickerValue(now)),
-      ).toFixed(3);
+      lampGlow.style.opacity = Math.max(0, Math.min(1, flickerValue(now))).toFixed(3);
     }
     updateDust(now);
     requestAnimationFrame(loop);
@@ -56,13 +53,10 @@ document.addEventListener("DOMContentLoaded", function () {
   function init() {
     // prefers-reduced-motion: свет и точки остаются видимыми, но без
     // мигания — фиксируем на среднем значении.
-    if (
-      window.matchMedia &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       if (lampGlow) lampGlow.style.opacity = FLICKER_BASE.toFixed(3);
       dustState.forEach(function (d) {
-        d.el.style.opacity = "0.6";
+        d.el.style.opacity = '0.6';
       });
       return;
     }

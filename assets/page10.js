@@ -3,12 +3,12 @@
    оба эффекта зациклены
    ========================================================================== */
 
-document.addEventListener("DOMContentLoaded", function () {
-  "use strict";
+document.addEventListener('DOMContentLoaded', function () {
+  'use strict';
 
-  var screenGlow = document.getElementById("screen-glow");
+  var screenGlow = document.getElementById('screen-glow');
 
-  var buzzlines = [...document.querySelectorAll(".buzz-line")].reverse();
+  var buzzlines = [...document.querySelectorAll('.buzz-line')].reverse();
   console.log(buzzlines);
 
   /* ===== Свечение экрана ===== */
@@ -52,12 +52,9 @@ document.addEventListener("DOMContentLoaded", function () {
   function init() {
     // prefers-reduced-motion: свет и точки остаются видимыми, но без
     // мигания — фиксируем на среднем значении.
-    if (
-      window.matchMedia &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       dustState.forEach(function (d) {
-        d.el.style.opacity = "0.6";
+        d.el.style.opacity = '0.6';
       });
       return;
     }

@@ -9,9 +9,9 @@ document.addEventListener('DOMContentLoaded', function () {
   'use strict';
 
   // Конфигурация
-  var PERIOD = 6400;                  // полный цикл «девушка → парень → девушка», мс
-  var MIN_OPACITY = 0;                // яркость слоя в самой тёмной точке
-  var MAX_OPACITY = 1;                // и в самой яркой
+  var PERIOD = 6400; // полный цикл «девушка → парень → девушка», мс
+  var MIN_OPACITY = 0; // яркость слоя в самой тёмной точке
+  var MAX_OPACITY = 1; // и в самой яркой
 
   var pink = document.getElementById('pink');
   var cyan = document.getElementById('cyan');

@@ -12,8 +12,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
   if (!button || !before || !after) return;
 
-  var reduceMotion = window.matchMedia &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduceMotion =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function revealAfter() {
     button.disabled = true;

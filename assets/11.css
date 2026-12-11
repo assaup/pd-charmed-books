@@ -6,7 +6,7 @@
   will-change: transform;
 }
 
-   /* СВЕЧЕНИЕ ЭКРАНА */
+/* СВЕЧЕНИЕ ЭКРАНА */
 
 .scene__glow {
   position: absolute;
@@ -27,7 +27,7 @@
   animation: scene-glow 4s ease-in-out infinite alternate;
 }
 
-   /* ОБЩИЙ ХОЛОДНЫЙ СВЕТ */
+/* ОБЩИЙ ХОЛОДНЫЙ СВЕТ */
 
 .scene__ambient {
   position: absolute;
@@ -35,11 +35,7 @@
   z-index: 2;
   pointer-events: none;
 
-  background: radial-gradient(
-    ellipse at 43% 53%,
-    rgba(57, 190, 235, 0.07),
-    transparent 58%
-  );
+  background: radial-gradient(ellipse at 43% 53%, rgba(57, 190, 235, 0.07), transparent 58%);
 
   mix-blend-mode: screen;
   opacity: 0.6;
@@ -47,8 +43,7 @@
   animation: scene-ambient 9s ease-in-out infinite alternate;
 }
 
-
-   /* ПЫЛИНКИ */
+/* ПЫЛИНКИ */
 
 .scene__particles {
   position: absolute;
@@ -131,8 +126,6 @@
   --delay: -4s;
 }
 
-
-
 /* Медленное приближение камеры */
 @keyframes scene-camera {
   from {
@@ -187,7 +180,7 @@
   }
 }
 
-   /* УМЕНЬШЕНИЕ АНИМАЦИИ */
+/* УМЕНЬШЕНИЕ АНИМАЦИИ */
 
 @media (prefers-reduced-motion: reduce) {
   .scene__img,

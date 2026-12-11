@@ -26,10 +26,12 @@
   position: absolute;
   inset: 0;
   z-index: 3;
-  background: linear-gradient(180deg,
-      rgba(255, 70, 90, 1) 0%,
-      rgba(255, 110, 120, 1) 60%,
-      rgba(255, 80, 100, 1) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 70, 90, 1) 0%,
+    rgba(255, 110, 120, 1) 60%,
+    rgba(255, 80, 100, 1) 100%
+  );
   mix-blend-mode: multiply;
   opacity: 0;
   pointer-events: none;
@@ -56,9 +58,9 @@
   inset: 0;
   z-index: 5;
   background:
-    radial-gradient(14% 12% at 46% 26%, rgba(130, 210, 255, 0.70) 0%, rgba(0, 0, 0, 0) 100%),
-    radial-gradient(9% 16% at 71% 22%, rgba(130, 210, 255, 0.70) 0%, rgba(0, 0, 0, 0) 100%),
-    radial-gradient(14% 14% at 90% 36%, rgba(130, 210, 255, 0.60) 0%, rgba(0, 0, 0, 0) 100%),
+    radial-gradient(14% 12% at 46% 26%, rgba(130, 210, 255, 0.7) 0%, rgba(0, 0, 0, 0) 100%),
+    radial-gradient(9% 16% at 71% 22%, rgba(130, 210, 255, 0.7) 0%, rgba(0, 0, 0, 0) 100%),
+    radial-gradient(14% 14% at 90% 36%, rgba(130, 210, 255, 0.6) 0%, rgba(0, 0, 0, 0) 100%),
     radial-gradient(12% 8% at 32% 46%, rgba(130, 210, 255, 0.55) 0%, rgba(0, 0, 0, 0) 100%);
   mix-blend-mode: screen;
   opacity: 0;
@@ -79,7 +81,7 @@
 }
 
 #hud text {
-  font-family: "Open Sans", monospace;
+  font-family: 'Open Sans', monospace;
   text-anchor: middle;
 }
 
@@ -105,10 +107,12 @@
   position: absolute;
   inset: 0;
   z-index: 7;
-  background: radial-gradient(55% 45% at 58% 30%,
-      rgba(120, 255, 220, 0.80) 0%,
-      rgba(80, 200, 255, 0.30) 50%,
-      rgba(0, 0, 0, 0) 100%);
+  background: radial-gradient(
+    55% 45% at 58% 30%,
+    rgba(120, 255, 220, 0.8) 0%,
+    rgba(80, 200, 255, 0.3) 50%,
+    rgba(0, 0, 0, 0) 100%
+  );
   mix-blend-mode: screen;
   opacity: 0;
   pointer-events: none;
@@ -118,10 +122,12 @@
   position: absolute;
   inset: 0;
   z-index: 8;
-  background: radial-gradient(64% 64% at 50% 42%,
-      rgba(0, 0, 0, 0) 45%,
-      rgba(10, 5, 28, 0.60) 80%,
-      rgba(10, 5, 28, 0.90) 100%);
+  background: radial-gradient(
+    64% 64% at 50% 42%,
+    rgba(0, 0, 0, 0) 45%,
+    rgba(10, 5, 28, 0.6) 80%,
+    rgba(10, 5, 28, 0.9) 100%
+  );
   opacity: 0;
   pointer-events: none;
 }

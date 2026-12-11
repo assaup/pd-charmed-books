@@ -51,10 +51,12 @@
   position: absolute;
   inset: 0;
   z-index: 4;
-  background: radial-gradient(2.2% 2.2% at 11.9% 54.6%,
-      rgba(170, 245, 255, 0.95) 0%,
-      rgba(90, 210, 240, 0.4) 50%,
-      rgba(0, 0, 0, 0) 100%);
+  background: radial-gradient(
+    2.2% 2.2% at 11.9% 54.6%,
+    rgba(170, 245, 255, 0.95) 0%,
+    rgba(90, 210, 240, 0.4) 50%,
+    rgba(0, 0, 0, 0) 100%
+  );
   mix-blend-mode: screen;
   opacity: 0.3;
   pointer-events: none;
@@ -62,8 +64,13 @@
 }
 
 @keyframes lift-pulse {
-  0%, 100% { opacity: 0.25; }
-  50%      { opacity: 0.9; }
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.9;
+  }
 }
 
 /* Уменьшение анимации в системе — кнопка просто горит */

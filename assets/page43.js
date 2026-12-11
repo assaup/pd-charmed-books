@@ -5,40 +5,50 @@ document.addEventListener('DOMContentLoaded', function () {
   'use strict';
 
   // Конфигурация
-  var DURATION = 7000;         // вся сцена, мс
-  var INITIAL_DELAY = 200;     // пауза перед стартом, мс
+  var DURATION = 7000; // вся сцена, мс
+  var INITIAL_DELAY = 200; // пауза перед стартом, мс
 
   // Окна прогресса
-  var W_MOVE = [0.00, 0.08];   // перо сразу уходит к началу подписи
-  var W_WRITE = [0.09, 0.82];  // подпись
-  var W_CAM = [0.00, 0.90];    // медленный наезд на подпись
+  var W_MOVE = [0.0, 0.08]; // перо сразу уходит к началу подписи
+  var W_WRITE = [0.09, 0.82]; // подпись
+  var W_CAM = [0.0, 0.9]; // медленный наезд на подпись
 
   // Амплитуды
-  var NIB_X = 1245;            // кончик пера на картинке, px
+  var NIB_X = 1245; // кончик пера на картинке, px
   var NIB_Y = 939;
-  var LIFT_SCALE = 0.025;      // перо над бумагой — рука чуть ближе
-  var LIFT_ARC = 14;           // дуга переноса, px картинки
-  var SHADOW_OPACITY = 0.5;    // тень на листе
-  var SHADOW_SX = 1.02;        // растяжение от пера: чем дальше от пера, тем выше рука над листом
+  var LIFT_SCALE = 0.025; // перо над бумагой — рука чуть ближе
+  var LIFT_ARC = 14; // дуга переноса, px картинки
+  var SHADOW_OPACITY = 0.5; // тень на листе
+  var SHADOW_SX = 1.02; // растяжение от пера: чем дальше от пера, тем выше рука над листом
   var SHADOW_SY = 1.09;
   var SHADOW_LIFT = [-14, 30]; // перо поднято — тень отходит, px картинки
-  var SHAKE_HOLD = 0.7;        // лёгкая дрожь до подписи, px картинки
-  var SHAKE_WRITE = 0.25;      // во время подписи
-  var SHAKE_REST = 0.15;       // после
-  var RHYTHM = 0.025;          // неровный темп письма
+  var SHAKE_HOLD = 0.7; // лёгкая дрожь до подписи, px картинки
+  var SHAKE_WRITE = 0.25; // во время подписи
+  var SHAKE_REST = 0.15; // после
+  var RHYTHM = 0.025; // неровный темп письма
   var CAM_SCALE = 1.06;
   var VIGNETTE_START = 0.3;
   var VIGNETTE_END = 0.8;
 
   // Утилиты
   var TWO_PI = Math.PI * 2;
-  var PX = 100 / 1920;         // px картинки → % кадра
+  var PX = 100 / 1920; // px картинки → % кадра
 
-  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
-  function mix(a, b, t) { return a + (b - a) * t; }
-  function seg(p, w) { return clamp((p - w[0]) / (w[1] - w[0]), 0, 1); }
-  function easeInOut(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-  function smooth(t) { return t * t * (3 - 2 * t); }
+  function clamp(v, a, b) {
+    return Math.max(a, Math.min(b, v));
+  }
+  function mix(a, b, t) {
+    return a + (b - a) * t;
+  }
+  function seg(p, w) {
+    return clamp((p - w[0]) / (w[1] - w[0]), 0, 1);
+  }
+  function easeInOut(t) {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+  function smooth(t) {
+    return t * t * (3 - 2 * t);
+  }
 
   // 0 → 1 → 0 внутри окна
   function bump(p, w) {
@@ -95,14 +105,30 @@ document.addEventListener('DOMContentLoaded', function () {
     var dy = ny - NIB_Y + shake(t, 1.7) * amp;
 
     if (hand) {
-      hand.style.transform = 'translate(' + (dx * PX).toFixed(3) + '%, ' + (dy * PX).toFixed(3) + '%) scale(' + (1 + lift * LIFT_SCALE).toFixed(4) + ')';
+      hand.style.transform =
+        'translate(' +
+        (dx * PX).toFixed(3) +
+        '%, ' +
+        (dy * PX).toFixed(3) +
+        '%) scale(' +
+        (1 + lift * LIFT_SCALE).toFixed(4) +
+        ')';
     }
 
     // Тень: у пера касается листа, при подъёме отходит и бледнеет
     if (shadow) {
       var sx = (dx + lift * SHADOW_LIFT[0]) * PX;
       var sy = (dy + lift * SHADOW_LIFT[1] + lift * LIFT_ARC) * PX;
-      shadow.style.transform = 'translate(' + sx.toFixed(3) + '%, ' + sy.toFixed(3) + '%) scale(' + SHADOW_SX + ', ' + SHADOW_SY + ')';
+      shadow.style.transform =
+        'translate(' +
+        sx.toFixed(3) +
+        '%, ' +
+        sy.toFixed(3) +
+        '%) scale(' +
+        SHADOW_SX +
+        ', ' +
+        SHADOW_SY +
+        ')';
       shadow.style.opacity = (SHADOW_OPACITY * (1 - 0.35 * lift)).toFixed(3);
     }
 

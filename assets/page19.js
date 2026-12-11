@@ -8,37 +8,49 @@ document.addEventListener('DOMContentLoaded', function () {
   'use strict';
 
   // Конфигурация
-  var INITIAL_DELAY = 1200;         // пауза перед первым сообщением, мс
-  var MSG_MIN = 4000;               // интервал между «сообщениями», мс
+  var INITIAL_DELAY = 1200; // пауза перед первым сообщением, мс
+  var MSG_MIN = 4000; // интервал между «сообщениями», мс
   var MSG_MAX = 8000;
-  var BURST_MIN = 12;               // пикселей в одном сообщении
+  var BURST_MIN = 12; // пикселей в одном сообщении
   var BURST_MAX = 20;
-  var BURST_SPREAD = 700;           // за сколько мс вылетает вся пачка
-  var IDLE_RATE = 3;                // пикселей в секунду между сообщениями
-  var LIFE_MIN = 2600;              // время полёта пикселя, мс
+  var BURST_SPREAD = 700; // за сколько мс вылетает вся пачка
+  var IDLE_RATE = 3; // пикселей в секунду между сообщениями
+  var LIFE_MIN = 2600; // время полёта пикселя, мс
   var LIFE_MAX = 4600;
-  var POOL = 60;                    // максимум пикселей на экране
-  var GRID = 0.5;                   // шаг сетки, % сцены (рывки «по пикселям»)
+  var POOL = 60; // максимум пикселей на экране
+  var GRID = 0.5; // шаг сетки, % сцены (рывки «по пикселям»)
 
   // Геометрия (в % сцены, по bg.png)
-  var FROM = { x: [25, 29], y: [47, 56] };   // правая часть экрана ноутбука
-  var TO = { x: [56, 66], y: [34, 44] };     // область у лица Даяны
+  var FROM = { x: [25, 29], y: [47, 56] }; // правая часть экрана ноутбука
+  var TO = { x: [56, 66], y: [34, 44] }; // область у лица Даяны
 
   // Свечение экрана
-  var GLOW_BASE = 0.45;             // обычная яркость
-  var GLOW_PULSE = 0.10;            // размах «дыхания» экрана
-  var GLOW_PERIOD = 2600;           // период дыхания, мс
-  var GLOW_FLASH = 0.55;            // прибавка при сообщении
-  var FLASH_DECAY = 450;            // как быстро гаснет вспышка, мс
+  var GLOW_BASE = 0.45; // обычная яркость
+  var GLOW_PULSE = 0.1; // размах «дыхания» экрана
+  var GLOW_PERIOD = 2600; // период дыхания, мс
+  var GLOW_FLASH = 0.55; // прибавка при сообщении
+  var FLASH_DECAY = 450; // как быстро гаснет вспышка, мс
 
   // Утилиты, переносятся в любой pageN.js
   var TWO_PI = Math.PI * 2;
-  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
-  function mix(a, b, t) { return a + (b - a) * t; }
-  function rand(a, b) { return a + Math.random() * (b - a); }
-  function randInt(a, b) { return Math.floor(rand(a, b + 1)); }
-  function snap(v) { return Math.round(v / GRID) * GRID; }
-  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+  function clamp(v, a, b) {
+    return Math.max(a, Math.min(b, v));
+  }
+  function mix(a, b, t) {
+    return a + (b - a) * t;
+  }
+  function rand(a, b) {
+    return a + Math.random() * (b - a);
+  }
+  function randInt(a, b) {
+    return Math.floor(rand(a, b + 1));
+  }
+  function snap(v) {
+    return Math.round(v / GRID) * GRID;
+  }
+  function easeOut(t) {
+    return 1 - Math.pow(1 - t, 3);
+  }
 
   // Элементы сцены
   var glow = document.getElementById('screen-glow');
@@ -57,7 +69,10 @@ document.addEventListener('DOMContentLoaded', function () {
   function spawn(now) {
     var p = null;
     for (var i = 0; i < pool.length; i++) {
-      if (!pool[i].alive) { p = pool[i]; break; }
+      if (!pool[i].alive) {
+        p = pool[i];
+        break;
+      }
     }
     if (!p) return;
 
@@ -72,7 +87,7 @@ document.addEventListener('DOMContentLoaded', function () {
     p.y0 = rand(FROM.y[0], FROM.y[1]);
     p.x1 = rand(TO.x[0], TO.x[1]);
     p.y1 = rand(TO.y[0], TO.y[1]);
-    p.wobble = rand(0.5, 1.8);          // размах виляния поперёк пути
+    p.wobble = rand(0.5, 1.8); // размах виляния поперёк пути
     p.phase = rand(0, TWO_PI);
     p.alpha = rand(0.55, 1);
     p.on = true;
@@ -114,7 +129,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // Состояние «сообщений»
   var flash = 0;
   var nextMsg = 0;
-  var burstQueue = [];              // моменты вылета пикселей пачки
+  var burstQueue = []; // моменты вылета пикселей пачки
   var idleAcc = 0;
 
   function message(now) {
@@ -126,7 +141,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function drawGlow(now) {
     if (!glow) return;
-    var pulse = (Math.sin(now * TWO_PI / GLOW_PERIOD) + 1) / 2;
+    var pulse = (Math.sin((now * TWO_PI) / GLOW_PERIOD) + 1) / 2;
     var o = GLOW_BASE + pulse * GLOW_PULSE + flash * GLOW_FLASH;
     glow.style.opacity = clamp(o, 0, 1).toFixed(3);
   }
@@ -142,7 +157,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
     var last = null;
     requestAnimationFrame(function loop(now) {
-      if (last === null) { last = now; nextMsg = now + INITIAL_DELAY; }
+      if (last === null) {
+        last = now;
+        nextMsg = now + INITIAL_DELAY;
+      }
       // Вкладка была скрыта — не наверстываем пропущенное разом
       var dt = Math.min(now - last, 50);
       last = now;
@@ -151,12 +169,18 @@ document.addEventListener('DOMContentLoaded', function () {
 
       // Вылет пачки
       for (var i = burstQueue.length - 1; i >= 0; i--) {
-        if (now >= burstQueue[i]) { spawn(now); burstQueue.splice(i, 1); }
+        if (now >= burstQueue[i]) {
+          spawn(now);
+          burstQueue.splice(i, 1);
+        }
       }
 
       // Редкие пиксели между сообщениями
-      idleAcc += dt * IDLE_RATE / 1000;
-      while (idleAcc >= 1) { spawn(now); idleAcc -= 1; }
+      idleAcc += (dt * IDLE_RATE) / 1000;
+      while (idleAcc >= 1) {
+        spawn(now);
+        idleAcc -= 1;
+      }
 
       flash *= Math.exp(-dt / FLASH_DECAY);
       drawGlow(now);
@@ -168,7 +192,9 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  window.debugMessage = function () { message(performance.now()); };
+  window.debugMessage = function () {
+    message(performance.now());
+  };
 
   init();
 });

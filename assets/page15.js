@@ -1,8 +1,8 @@
-const canvas = document.getElementById("dust");
-const ctx = canvas.getContext("2d");
+const canvas = document.getElementById('dust');
+const ctx = canvas.getContext('2d');
 
 const image = new Image();
-image.src = "./assets/img/page-15/dots.png";
+image.src = './assets/img/page-15/dots.png';
 
 let particles = [];
 let width = 0;
@@ -15,11 +15,11 @@ image.onload = () => {
   width = canvas.width;
   height = canvas.height;
 
-  const tempCanvas = document.createElement("canvas");
+  const tempCanvas = document.createElement('canvas');
   tempCanvas.width = width;
   tempCanvas.height = height;
 
-  const tempCtx = tempCanvas.getContext("2d");
+  const tempCtx = tempCanvas.getContext('2d');
   tempCtx.drawImage(image, 0, 0);
 
   const pixels = tempCtx.getImageData(0, 0, width, height).data;
@@ -62,12 +62,12 @@ image.onload = () => {
     }
   }
 
-  console.log("Частиц создано:", particles.length);
+  console.log('Частиц создано:', particles.length);
   animate();
 };
 
 image.onerror = () => {
-  console.error("Не удалось загрузить dots.png");
+  console.error('Не удалось загрузить dots.png');
 };
 
 function animate() {
@@ -78,13 +78,9 @@ function animate() {
     p.flickerPhase += p.flickerSpeed;
 
     // Плавное хаотичное движение вокруг исходной точки
-    const x =
-      p.baseX + Math.sin(p.phase) * p.driftX + Math.sin(p.phase * 0.43) * 3;
+    const x = p.baseX + Math.sin(p.phase) * p.driftX + Math.sin(p.phase * 0.43) * 3;
 
-    const y =
-      p.baseY +
-      Math.cos(p.phase * 0.8) * p.driftY +
-      Math.sin(p.phase * 0.6) * 3;
+    const y = p.baseY + Math.cos(p.phase * 0.8) * p.driftY + Math.sin(p.phase * 0.6) * 3;
 
     // Независимое мерцание каждой частицы
     const wave = (Math.sin(p.flickerPhase) + 1) / 2;
@@ -97,10 +93,10 @@ function animate() {
     }
 
     ctx.globalAlpha = opacity;
-    ctx.fillStyle = "#20eaff";
+    ctx.fillStyle = '#20eaff';
 
     // Мягкое бирюзовое свечение
-    ctx.shadowColor = "#20eaff";
+    ctx.shadowColor = '#20eaff';
     ctx.shadowBlur = 4;
 
     ctx.fillRect(x, y, p.size, p.size);

@@ -84,7 +84,7 @@
   --delay: -4s;
 }
 
-.spirals{
+.spirals {
   width: 100%;
   height: 100%;
   animation: spiral-pulse 10s ease-in-out infinite;
@@ -94,11 +94,11 @@
   height: 10%;
   width: 10%;
   top: 52%;
-  left:39%;
+  left: 39%;
   position: relative;
   z-index: 4;
   display: flex;
-  flex-direction:column;
+  flex-direction: column;
   align-items: center;
 }
 
@@ -112,16 +112,23 @@
 }
 
 @keyframes pulseGlow {
-  30%,60%, 80%{
+  30%,
+  60%,
+  80% {
     opacity: 0;
   }
-  0%, 65%, 100% {
+  0%,
+  65%,
+  100% {
     opacity: 1;
-    filter: drop-shadow(0 0 5px rgba(255, 105, 180, 0.5)) drop-shadow(0 0 10px rgba(0, 255, 255, 0.3));
+    filter: drop-shadow(0 0 5px rgba(255, 105, 180, 0.5))
+      drop-shadow(0 0 10px rgba(0, 255, 255, 0.3));
   }
-  50%, 75% {
+  50%,
+  75% {
     opacity: 1;
-    filter: drop-shadow(0 0 15px rgba(255, 105, 180, 0.9)) drop-shadow(0 0 25px rgba(0, 255, 255, 0.8)) brightness(1.5);
+    filter: drop-shadow(0 0 15px rgba(255, 105, 180, 0.9))
+      drop-shadow(0 0 25px rgba(0, 255, 255, 0.8)) brightness(1.5);
   }
 }
 
@@ -146,22 +153,32 @@
 }
 
 @keyframes spiral-pulse {
-    0% { opacity: 0}
-    20% { opacity: 1}
-    50% { opacity: 0.2}
-    60% { opacity: 0.7}
-    80% { opacity: 1}
-    100% { opacity: 0.3}
-
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.2;
+  }
+  60% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.3;
+  }
 }
 
-
 @media (prefers-reduced-motion: reduce) {
-    .scene-base,
-    .spirals,
-    .print__img,
-    .particle,
-    .scene__particles {
-        animation: none;
-    }
+  .scene-base,
+  .spirals,
+  .print__img,
+  .particle,
+  .scene__particles {
+    animation: none;
+  }
 }

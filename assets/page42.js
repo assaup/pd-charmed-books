@@ -5,32 +5,32 @@ document.addEventListener('DOMContentLoaded', function () {
   'use strict';
 
   // Конфигурация
-  var DURATION = 24000;        // вся сцена, мс
-  var INITIAL_DELAY = 400;     // пауза перед стартом, мс
-  var BREATH_PERIOD = 7000;    // дыхание камеры, мс
-  var BEAT_PERIOD = 1050;      // сердцебиение в гневе, мс
+  var DURATION = 24000; // вся сцена, мс
+  var INITIAL_DELAY = 400; // пауза перед стартом, мс
+  var BREATH_PERIOD = 7000; // дыхание камеры, мс
+  var BEAT_PERIOD = 1050; // сердцебиение в гневе, мс
 
   // Окна прогресса
-  var W_OPEN = [0.00, 0.07];   // выход из темноты
-  var W_WALK = [0.00, 0.98];   // бредёт, шаркая
-  var W_WIND = [0.12, 0.42];   // порыв тёплого ветра
-  var W_STORM = [0.42, 0.74];  // ураган внутри
-  var W_FOG = [0.66, 1.00];    // вязкий туман у лодыжек
+  var W_OPEN = [0.0, 0.07]; // выход из темноты
+  var W_WALK = [0.0, 0.98]; // бредёт, шаркая
+  var W_WIND = [0.12, 0.42]; // порыв тёплого ветра
+  var W_STORM = [0.42, 0.74]; // ураган внутри
+  var W_FOG = [0.66, 1.0]; // вязкий туман у лодыжек
 
   // Амплитуды
-  var CAM_START = 1.18;        // начало — крупно на девушке
+  var CAM_START = 1.18; // начало — крупно на девушке
   var BREATH_SCALE = 0.004;
   var BEAT_SCALE = 0.007;
-  var HORIZON_Y = 1234;        // линия горизонта, px картинки
-  var FEET_Y = 1461;           // ступни на исходной картинке
-  var FEET_END = 1390;         // где останавливается
+  var HORIZON_Y = 1234; // линия горизонта, px картинки
+  var FEET_Y = 1461; // ступни на исходной картинке
+  var FEET_END = 1390; // где останавливается
   var WALK_STEPS = 16;
-  var LIFT = 1.1;              // подъём ступни, % высоты фигуры
-  var BOB = 0.07;              // покачивание корпуса, % кадра
+  var LIFT = 1.1; // подъём ступни, % высоты фигуры
+  var BOB = 0.07; // покачивание корпуса, % кадра
   var SWAY_DEG = 0.5;
-  var GLOW_MAX = 0.75;         // как opacity у .glow в 42.css
-  var PETAL_SPEED = 1.6;       // % ленты в секунду без порыва
-  var GUST_SHIFT = 140;        // доп. сдвиг за порыв, % ленты
+  var GLOW_MAX = 0.75; // как opacity у .glow в 42.css
+  var PETAL_SPEED = 1.6; // % ленты в секунду без порыва
+  var GUST_SHIFT = 140; // доп. сдвиг за порыв, % ленты
   var FOG_MAX = 0.9;
   var RAGE_MAX = 0.75;
   var VIGNETTE_START = 0.45;
@@ -39,13 +39,27 @@ document.addEventListener('DOMContentLoaded', function () {
   // Утилиты
   var TWO_PI = Math.PI * 2;
 
-  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
-  function mix(a, b, t) { return a + (b - a) * t; }
-  function seg(p, w) { return clamp((p - w[0]) / (w[1] - w[0]), 0, 1); }
-  function easeInOut(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
-  function smooth(t) { return t * t * (3 - 2 * t); }
-  function wave(t, period) { return Math.sin(t * TWO_PI / period); }
+  function clamp(v, a, b) {
+    return Math.max(a, Math.min(b, v));
+  }
+  function mix(a, b, t) {
+    return a + (b - a) * t;
+  }
+  function seg(p, w) {
+    return clamp((p - w[0]) / (w[1] - w[0]), 0, 1);
+  }
+  function easeInOut(t) {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+  function easeOut(t) {
+    return 1 - Math.pow(1 - t, 3);
+  }
+  function smooth(t) {
+    return t * t * (3 - 2 * t);
+  }
+  function wave(t, period) {
+    return Math.sin((t * TWO_PI) / period);
+  }
 
   // 0 → 1 → 0 внутри окна
   function bump(p, w) {
@@ -78,7 +92,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // Ход: сразу в шаге, к концу замедляется и встаёт
   function walkAt(p) {
-    return Math.sin(seg(p, W_WALK) * Math.PI / 2);
+    return Math.sin((seg(p, W_WALK) * Math.PI) / 2);
   }
 
   // Элементы сцены
@@ -115,7 +129,14 @@ document.addEventListener('DOMContentLoaded', function () {
     var bob = Math.abs(sw) * BOB * s;
 
     if (walk) {
-      walk.style.transform = 'translate(0, ' + (dy - bob).toFixed(3) + '%) scale(' + s.toFixed(4) + ') rotate(' + (sw * SWAY_DEG).toFixed(3) + 'deg)';
+      walk.style.transform =
+        'translate(0, ' +
+        (dy - bob).toFixed(3) +
+        '%) scale(' +
+        s.toFixed(4) +
+        ') rotate(' +
+        (sw * SWAY_DEG).toFixed(3) +
+        'deg)';
     }
 
     // Ступня поднимается плавно, без рывка от земли
@@ -132,7 +153,8 @@ document.addEventListener('DOMContentLoaded', function () {
     var breath = (wave(t, BREATH_PERIOD) + 1) / 2;
 
     // Камера: от крупного плана к пустой улице
-    var scale = mix(CAM_START, 1, easeInOut(p)) * (1 + breath * BREATH_SCALE + storm * hb * BEAT_SCALE);
+    var scale =
+      mix(CAM_START, 1, easeInOut(p)) * (1 + breath * BREATH_SCALE + storm * hb * BEAT_SCALE);
     if (world) world.style.transform = 'scale(' + scale.toFixed(4) + ')';
 
     drawLamp(t);
@@ -141,11 +163,21 @@ document.addEventListener('DOMContentLoaded', function () {
     // Лепестки: базовый дрейф + порыв ветра
     if (petals) {
       var gust = smooth(seg(p, W_WIND));
-      var off = t / 1000 * PETAL_SPEED + gust * GUST_SHIFT;
+      var off = (t / 1000) * PETAL_SPEED + gust * GUST_SHIFT;
       var bobY = wave(t, 5200) * 1.2 + bump(p, W_WIND) * 3;
-      petals.style.opacity = (seg(p, [0.08, 0.16]) * mix(1, 0.45, seg(p, [W_WIND[1], W_WIND[1] + 0.1]))).toFixed(3);
-      if (petalsNear) petalsNear.style.transform = 'translate(' + (-(off % 50)).toFixed(3) + '%, ' + bobY.toFixed(2) + '%)';
-      if (petalsFar) petalsFar.style.transform = 'translate(' + (-((off * 0.55 + 17) % 50)).toFixed(3) + '%, ' + (-bobY * 0.6).toFixed(2) + '%)';
+      petals.style.opacity = (
+        seg(p, [0.08, 0.16]) * mix(1, 0.45, seg(p, [W_WIND[1], W_WIND[1] + 0.1]))
+      ).toFixed(3);
+      if (petalsNear)
+        petalsNear.style.transform =
+          'translate(' + (-(off % 50)).toFixed(3) + '%, ' + bobY.toFixed(2) + '%)';
+      if (petalsFar)
+        petalsFar.style.transform =
+          'translate(' +
+          (-((off * 0.55 + 17) % 50)).toFixed(3) +
+          '%, ' +
+          (-bobY * 0.6).toFixed(2) +
+          '%)';
     }
 
     if (fog) fog.style.opacity = (mix(0.2, 1, smooth(seg(p, W_FOG))) * FOG_MAX * open).toFixed(3);

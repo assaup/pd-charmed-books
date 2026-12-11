@@ -30,10 +30,12 @@
   position: absolute;
   inset: 0;
   z-index: 3;
-  background: radial-gradient(14% 28% at 39% 27%,
-      rgba(55, 48, 128, 1) 0%,
-      rgba(55, 48, 128, 0.8) 55%,
-      rgba(55, 48, 128, 0) 100%);
+  background: radial-gradient(
+    14% 28% at 39% 27%,
+    rgba(55, 48, 128, 1) 0%,
+    rgba(55, 48, 128, 0.8) 55%,
+    rgba(55, 48, 128, 0) 100%
+  );
   opacity: 0;
   pointer-events: none;
 }
@@ -43,10 +45,12 @@
   position: absolute;
   inset: 0;
   z-index: 4;
-  background: radial-gradient(20% 24% at 62% 48%,
-      rgba(230, 110, 255, 0.85) 0%,
-      rgba(180, 80, 220, 0.35) 50%,
-      rgba(0, 0, 0, 0) 100%);
+  background: radial-gradient(
+    20% 24% at 62% 48%,
+    rgba(230, 110, 255, 0.85) 0%,
+    rgba(180, 80, 220, 0.35) 50%,
+    rgba(0, 0, 0, 0) 100%
+  );
   mix-blend-mode: screen;
   opacity: 0;
   pointer-events: none;
@@ -58,10 +62,12 @@
   position: absolute;
   inset: 0;
   z-index: 5;
-  background: radial-gradient(27% 31% at 47% 58%,
-      rgba(0, 0, 0, 0) 68%,
-      rgba(90, 170, 255, 0.35) 82%,
-      rgba(0, 0, 0, 0) 100%);
+  background: radial-gradient(
+    27% 31% at 47% 58%,
+    rgba(0, 0, 0, 0) 68%,
+    rgba(90, 170, 255, 0.35) 82%,
+    rgba(0, 0, 0, 0) 100%
+  );
   mix-blend-mode: screen;
   transform-origin: 47% 58%;
   opacity: 0.4;
@@ -84,30 +90,71 @@
 
 /* Отец: виден → тает почти до конца → снова проступает */
 @keyframes father-fade {
-  0%, 15%   { opacity: 0; }
-  50%, 60%  { opacity: 0.6; }
-  95%, 100% { opacity: 0; }
+  0%,
+  15% {
+    opacity: 0;
+  }
+  50%,
+  60% {
+    opacity: 0.6;
+  }
+  95%,
+  100% {
+    opacity: 0;
+  }
 }
 
 /* Крик: две резкие вспышки подряд, потом затишье */
 @keyframes rage-flash {
-  0%   { opacity: 0; }
-  4%   { opacity: 0.9; }
-  12%  { opacity: 0.2; }
-  16%  { opacity: 0.75; }
-  30%  { opacity: 0.1; }
-  55%  { opacity: 0; }
-  100% { opacity: 0; }
+  0% {
+    opacity: 0;
+  }
+  4% {
+    opacity: 0.9;
+  }
+  12% {
+    opacity: 0.2;
+  }
+  16% {
+    opacity: 0.75;
+  }
+  30% {
+    opacity: 0.1;
+  }
+  55% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
 }
 
 /* Ореол сжимается в момент крика и медленно отпускает */
 @keyframes pressure-squeeze {
-  0%   { transform: scale(1);    opacity: 0.35; }
-  10%  { transform: scale(0.94); opacity: 0.7; }
-  14%  { transform: scale(0.96); opacity: 0.55; }
-  18%  { transform: scale(0.93); opacity: 0.75; }
-  60%  { transform: scale(1);    opacity: 0.35; }
-  100% { transform: scale(1);    opacity: 0.35; }
+  0% {
+    transform: scale(1);
+    opacity: 0.35;
+  }
+  10% {
+    transform: scale(0.94);
+    opacity: 0.7;
+  }
+  14% {
+    transform: scale(0.96);
+    opacity: 0.55;
+  }
+  18% {
+    transform: scale(0.93);
+    opacity: 0.75;
+  }
+  60% {
+    transform: scale(1);
+    opacity: 0.35;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.35;
+  }
 }
 
 /* Уменьшение анимации в системе — всё стоит */

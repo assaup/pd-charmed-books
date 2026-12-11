@@ -5,38 +5,50 @@ document.addEventListener('DOMContentLoaded', function () {
   'use strict';
 
   // Конфигурация
-  var DURATION = 16000;        // вся сцена, мс
-  var INITIAL_DELAY = 500;     // пауза перед стартом, мс
-  var BREATH_PERIOD = 6500;    // дыхание камеры, мс
-  var BUZZ_PERIOD = 7300;      // как часто вздрагивает лампа, мс
+  var DURATION = 16000; // вся сцена, мс
+  var INITIAL_DELAY = 500; // пауза перед стартом, мс
+  var BREATH_PERIOD = 6500; // дыхание камеры, мс
+  var BUZZ_PERIOD = 7300; // как часто вздрагивает лампа, мс
 
   // Окна прогресса
-  var W_WAKE = [0.00, 0.22];   // глаза открываются, фокус возвращается
-  var W_LIGHT = [0.08, 0.40];  // проступает свет палаты
-  var W_PRESS = [0.35, 1.00];  // допрос давит: холод, тень, виньетка
+  var W_WAKE = [0.0, 0.22]; // глаза открываются, фокус возвращается
+  var W_LIGHT = [0.08, 0.4]; // проступает свет палаты
+  var W_PRESS = [0.35, 1.0]; // допрос давит: холод, тень, виньетка
 
   // Амплитуды
-  var WAKE_BLUR = 7;           // размытие в первый миг, px
-  var CAM_SCALE = 1.07;        // наезд на лицо Даяны
+  var WAKE_BLUR = 7; // размытие в первый миг, px
+  var CAM_SCALE = 1.07; // наезд на лицо Даяны
   var BREATH_SCALE = 0.004;
   var LAMP_MAX = 0.65;
-  var MOTES_MAX = 0.80;
-  var DOOR_START = 0.55;       // тёплый свет от двери в начале
-  var DOOR_END = 0.12;         // и к концу допроса
+  var MOTES_MAX = 0.8;
+  var DOOR_START = 0.55; // тёплый свет от двери в начале
+  var DOOR_END = 0.12; // и к концу допроса
   var SHADOW_MAX = 0.55;
-  var COLD_MAX = 0.40;
+  var COLD_MAX = 0.4;
   var VIGNETTE_START = 0.35;
   var VIGNETTE_END = 0.85;
 
   // Утилиты
   var TWO_PI = Math.PI * 2;
 
-  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
-  function mix(a, b, t) { return a + (b - a) * t; }
-  function seg(p, w) { return clamp((p - w[0]) / (w[1] - w[0]), 0, 1); }
-  function easeInOut(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
-  function wave(t, period) { return Math.sin(t * TWO_PI / period); }
+  function clamp(v, a, b) {
+    return Math.max(a, Math.min(b, v));
+  }
+  function mix(a, b, t) {
+    return a + (b - a) * t;
+  }
+  function seg(p, w) {
+    return clamp((p - w[0]) / (w[1] - w[0]), 0, 1);
+  }
+  function easeInOut(t) {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+  function easeOut(t) {
+    return 1 - Math.pow(1 - t, 3);
+  }
+  function wave(t, period) {
+    return Math.sin((t * TWO_PI) / period);
+  }
 
   // 0 → 1 → 0 внутри окна
   function bump(p, w) {
@@ -48,7 +60,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function buzz(t) {
     var k = t % BUZZ_PERIOD;
     if (k > 260) return 1;
-    return (k < 60 || (k > 140 && k < 190)) ? 0.45 : 1;
+    return k < 60 || (k > 140 && k < 190) ? 0.45 : 1;
   }
 
   // Элементы сцены
@@ -106,11 +118,12 @@ document.addEventListener('DOMContentLoaded', function () {
       drip.style.opacity = light.toFixed(3);
     }
 
-    if (vignette) vignette.style.opacity = (mix(VIGNETTE_START, VIGNETTE_END, press) * light).toFixed(3);
+    if (vignette)
+      vignette.style.opacity = (mix(VIGNETTE_START, VIGNETTE_END, press) * light).toFixed(3);
 
     // Пробуждение с двумя морганиями
     if (blackout) {
-      var dark = 1 - easeOut(wake) + 0.8 * bump(wake, [0.30, 0.48]) + 0.45 * bump(wake, [0.60, 0.72]);
+      var dark = 1 - easeOut(wake) + 0.8 * bump(wake, [0.3, 0.48]) + 0.45 * bump(wake, [0.6, 0.72]);
       blackout.style.opacity = clamp(dark, 0, 1).toFixed(3);
     }
   }
@@ -140,7 +153,9 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  window.debugFrame = function (p) { drawFrame(clamp(p, 0, 1), performance.now()); };
+  window.debugFrame = function (p) {
+    drawFrame(clamp(p, 0, 1), performance.now());
+  };
 
   init();
 });

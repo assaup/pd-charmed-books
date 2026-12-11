@@ -1,0 +1,8 @@
+{
+  "name": "shepot-koda",
+  "private": true,
+  "scripts": {
+    "format": "npx --yes prettier@3.10.2 --write \"**/*.{html,css,js,json}\"",
+    "check": "npx --yes prettier@3.10.2 --check \"**/*.{html,css,js,json}\""
+  }
+}

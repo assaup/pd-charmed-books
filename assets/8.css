@@ -15,9 +15,15 @@
   top: 0;
   width: 100%;
 }
-#bg    { z-index: 2; }
-#neon  { z-index: 3; }
-#print { z-index: 4; }
+#bg {
+  z-index: 2;
+}
+#neon {
+  z-index: 3;
+}
+#print {
+  z-index: 4;
+}
 
 #neon,
 #print {
@@ -33,21 +39,41 @@
 }
 
 @keyframes page8-breathe {
-  from { opacity: 0; }
-  to   { opacity: 0.85; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.85;
+  }
 }
 
 /* «Он услышал»: неон дважды вспыхивает, потом снова дышит */
 #scene.is-awake #neon {
-  animation: page8-flash 1.2s ease-out,
-             page8-breathe 4s ease-in-out 1.2s infinite alternate;
+  animation:
+    page8-flash 1.2s ease-out,
+    page8-breathe 4s ease-in-out 1.2s infinite alternate;
 }
 @keyframes page8-flash {
-  0%   { opacity: 0; filter: brightness(1); }
-  15%  { opacity: 1; filter: brightness(2.2); }
-  30%  { opacity: 0.3; filter: brightness(1); }
-  45%  { opacity: 1; filter: brightness(1.8); }
-  100% { opacity: 0; filter: brightness(1); }
+  0% {
+    opacity: 0;
+    filter: brightness(1);
+  }
+  15% {
+    opacity: 1;
+    filter: brightness(2.2);
+  }
+  30% {
+    opacity: 0.3;
+    filter: brightness(1);
+  }
+  45% {
+    opacity: 1;
+    filter: brightness(1.8);
+  }
+  100% {
+    opacity: 0;
+    filter: brightness(1);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -115,8 +141,12 @@
   animation: page8-dot 1s ease-in-out infinite alternate;
 }
 @keyframes page8-dot {
-  from { box-shadow: 0 0 0 0 rgba(79, 224, 138, 0.6); }
-  to   { box-shadow: 0 0 0 6px rgba(79, 224, 138, 0); }
+  from {
+    box-shadow: 0 0 0 0 rgba(79, 224, 138, 0.6);
+  }
+  to {
+    box-shadow: 0 0 0 6px rgba(79, 224, 138, 0);
+  }
 }
 
 /* Запасной вариант: фразу можно напечатать */
@@ -156,8 +186,14 @@
   display: none;
 }
 @keyframes page8-appear {
-  from { opacity: 0; transform: translateY(12px); }
-  to   { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* ---------- Квиз: варианты кликабельны ---------- */

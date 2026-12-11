@@ -11,9 +11,9 @@ document.addEventListener('DOMContentLoaded', function () {
   'use strict';
 
   // Конфигурация
-  var MAX_VOLUME = 0.6;               // громкость после нарастания, 0…1
-  var FADE_IN = 2500;                 // нарастание, мс
-  var FADE_OUT = 2000;                // затухание, мс
+  var MAX_VOLUME = 0.6; // громкость после нарастания, 0…1
+  var FADE_IN = 2500; // нарастание, мс
+  var FADE_OUT = 2000; // затухание, мс
 
   var music = document.getElementById('music');
   var btn = document.getElementById('music-btn');
@@ -23,11 +23,13 @@ document.addEventListener('DOMContentLoaded', function () {
   // Два последних квиза
   var triggers = [quizzes[quizzes.length - 2], quizzes[quizzes.length - 1]];
 
-  var visible = [];                   // какие из triggers сейчас на экране
-  var inZone = false;                 // виден хотя бы один
+  var visible = []; // какие из triggers сейчас на экране
+  var inZone = false; // виден хотя бы один
   var fadeTimer = null;
 
-  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function clamp(v, a, b) {
+    return Math.max(a, Math.min(b, v));
+  }
 
   // Плавно ведёт громкость к target за duration мс (кривая ease-in-out).
   // done вызывается, когда громкость дошла до цели.
@@ -58,15 +60,17 @@ document.addEventListener('DOMContentLoaded', function () {
 
     var played = music.play();
     if (played && played.catch) {
-      played.then(function () {
-        btn.hidden = true;
-        // Пока запускалось, квиз мог уже уйти с экрана
-        if (shouldPlay()) fadeTo(MAX_VOLUME, FADE_IN);
-        else fadeOut();
-      }).catch(function () {
-        // Автозапуск запрещён — ждём действия пользователя
-        btn.hidden = false;
-      });
+      played
+        .then(function () {
+          btn.hidden = true;
+          // Пока запускалось, квиз мог уже уйти с экрана
+          if (shouldPlay()) fadeTo(MAX_VOLUME, FADE_IN);
+          else fadeOut();
+        })
+        .catch(function () {
+          // Автозапуск запрещён — ждём действия пользователя
+          btn.hidden = false;
+        });
     } else {
       fadeTo(MAX_VOLUME, FADE_IN);
     }
@@ -75,7 +79,9 @@ document.addEventListener('DOMContentLoaded', function () {
   function fadeOut() {
     btn.hidden = true;
     if (music.paused) return;
-    fadeTo(0, FADE_OUT, function () { music.pause(); });
+    fadeTo(0, FADE_OUT, function () {
+      music.pause();
+    });
   }
 
   function update() {
@@ -103,7 +109,9 @@ document.addEventListener('DOMContentLoaded', function () {
       update();
     }
   });
-  triggers.forEach(function (el) { observer.observe(el); });
+  triggers.forEach(function (el) {
+    observer.observe(el);
+  });
 
   document.addEventListener('visibilitychange', update);
 

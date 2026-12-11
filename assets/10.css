@@ -20,16 +20,17 @@
   width: 50%;
   height: 65%;
   transform: rotate(165deg);
-  background: radial-gradient(closest-side,
-      rgba(168, 199, 236, 0.7) 0%,
-      rgba(166,193,233, 0.3) 45%,
-      rgba(190, 230, 255, 0) 80%);
+  background: radial-gradient(
+    closest-side,
+    rgba(168, 199, 236, 0.7) 0%,
+    rgba(166, 193, 233, 0.3) 45%,
+    rgba(190, 230, 255, 0) 80%
+  );
   mix-blend-mode: screen;
   opacity: 0.6; /* стартовое значение*/
   pointer-events: none;
   z-index: 2;
   will-change: opacity;
-
 }
 
 /* ---------- Вибрация телефона ---------- */
@@ -44,7 +45,7 @@
 }
 
 .buzz-line {
-  fill:none;
+  fill: none;
   will-change: opacity;
   stroke: rgb(113, 189, 213);
   stroke-width: 7;
