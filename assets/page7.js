@@ -1,17 +1,20 @@
-// page7.js — сцена 7: лампа с пылью, редкий сбой лампы, телефон тайком вспыхивает.
+// page7.js — сцена 7: телефон тайком оживает (вспышка, волны сигнала, свет на крышке, блик в очках),
+// от его помехи сбоит лампа, пыль гаснет вместе с ней.
 // Отладка из консоли: debugFlicker(), debugPhone().
 
 document.addEventListener('DOMContentLoaded', function () {
   'use strict';
 
-  var DUST_COUNT = 22;
   var LAMP_BASE = 0.6; // свет лампы в покое
   var LAMP_PULSE = 0.12; // и его «дыхание»
-  var FLICKER_MIN = 9000; // интервал между сбоями лампы, мс
-  var FLICKER_MAX = 15000;
-  var PHONE_FIRST = 3500; // первая вспышка телефона, мс от старта
-  var PHONE_MIN = 7000; // интервал между вспышками
-  var PHONE_MAX = 11000;
+  var FLICKER_MIN = 11000; // сбой лампы сам по себе, мс
+  var FLICKER_MAX = 17000;
+  var INTERFERENCE = 0.6; // шанс, что вспышка телефона собьёт лампу
+  var PHONE_FIRST = 2500; // первая вспышка телефона, мс от старта
+  var PHONE_MIN = 6000; // интервал между вспышками
+  var PHONE_MAX = 9000;
+  var RING_TIME = 1600; // волна расходится, мс
+  var RING_GAP = 350; // вторая волна позже первой
 
   function rand(a, b) {
     return a + Math.random() * (b - a);
@@ -21,32 +24,9 @@ document.addEventListener('DOMContentLoaded', function () {
   var lampDark = document.getElementById('lamp-dark');
   var dustBox = document.getElementById('dust');
   var phone = document.getElementById('phone-screen');
+  var lid = document.getElementById('laptop-glow');
   var glint = document.getElementById('glint');
-
-  // ---------- Пыль: плавает в конусе света под лампой ----------
-
-  var dust = [];
-  for (var i = 0; i < DUST_COUNT; i++) {
-    var el = document.createElement('span');
-    dustBox.appendChild(el);
-    dust.push({
-      el: el,
-      seed: Math.random() * 1000,
-      speed: rand(0.15, 0.45),
-      size: rand(0.6, 1.3),
-    });
-  }
-
-  // Конус расширяется вниз: на высоте y (17..55%) ширина 4..30%
-  function dustPos(d, now) {
-    var t = (now / 1000) * d.speed * 0.02 + d.seed;
-    var v = t % 1; // 0..1 — медленно опускается
-    var y = 17 + v * 38;
-    var spread = 4 + v * 26;
-    var x = 1 + ((Math.sin(d.seed * 7.1) + 1) / 2) * spread + Math.sin(t * 9 + d.seed) * 0.8;
-    var fade = Math.sin(v * Math.PI); // появляется и тает
-    return { x: x, y: y, a: fade };
-  }
+  var rings = Array.prototype.slice.call(document.querySelectorAll('#man .ring'));
 
   // ---------- Сбой лампы ----------
 
@@ -58,7 +38,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var at = now;
     var n = Math.floor(rand(3, 6));
     for (var k = 0; k < n; k++) {
-      steps.push({ at: at, dark: Math.random() < 0.6 });
+      steps.push({ at: at, dark: k % 2 === 0 || Math.random() < 0.4 });
       at += rand(60, 160);
     }
     flicker = { steps: steps, end: at };
@@ -82,6 +62,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
   var phoneAt = -1e9;
   var nextPhone = 0;
+  var pendingFlicker = 0; // когда помеха дойдёт до лампы
+
+  function phoneEvent(now) {
+    phoneAt = now;
+    nextPhone = now + rand(PHONE_MIN, PHONE_MAX);
+    if (Math.random() < INTERFERENCE) pendingFlicker = now + rand(350, 600);
+  }
 
   // Огибающая вспышки: быстро вверх, пара дрожаний, медленно гаснет
   function phoneLevel(now) {
@@ -92,13 +79,22 @@ document.addEventListener('DOMContentLoaded', function () {
     return Math.exp(-(t - 700) / 600);
   }
 
+  // Волна: растёт и тает; сплющена по вертикали — лежит на крышке
+  function drawRing(el, t) {
+    var k = t / RING_TIME;
+    if (k < 0 || k > 1) {
+      el.style.opacity = '0';
+      return;
+    }
+    var s = 0.2 + k * 1.6;
+    el.style.transform = 'scale(' + s.toFixed(3) + ', ' + (s * 0.5).toFixed(3) + ')';
+    el.style.opacity = ((1 - k) * 0.9).toFixed(3);
+  }
+
   // ---------- Кадр ----------
 
   function init() {
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      dustBox.style.display = 'none';
-      return;
-    }
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     var start = null;
     requestAnimationFrame(function loop(now) {
@@ -108,31 +104,26 @@ document.addEventListener('DOMContentLoaded', function () {
         nextPhone = now + PHONE_FIRST;
       }
 
-      if (!flicker && now >= nextFlicker) startFlicker(now);
-      if (now >= nextPhone) {
-        phoneAt = now;
-        nextPhone = now + rand(PHONE_MIN, PHONE_MAX);
+      if (now >= nextPhone) phoneEvent(now);
+      if (pendingFlicker && now >= pendingFlicker) {
+        pendingFlicker = 0;
+        startFlicker(now);
       }
+      if (!flicker && now >= nextFlicker) startFlicker(now);
 
       var dark = lampDarkness(now);
       var breath = (Math.sin(now / 900) + 1) / 2;
       var lamp = dark ? 0.1 : LAMP_BASE + breath * LAMP_PULSE;
       lampLight.style.opacity = lamp.toFixed(3);
       lampDark.style.opacity = String(dark);
-
-      for (var k = 0; k < dust.length; k++) {
-        var d = dust[k];
-        var p = dustPos(d, now);
-        d.el.style.left = p.x.toFixed(2) + '%';
-        d.el.style.top = p.y.toFixed(2) + '%';
-        d.el.style.transform = 'scale(' + d.size.toFixed(2) + ')';
-        d.el.style.opacity = (p.a * lamp).toFixed(3);
-      }
+      if (dustBox) dustBox.style.opacity = (lamp / (LAMP_BASE + LAMP_PULSE)).toFixed(3);
 
       var ph = phoneLevel(now);
       if (phone) phone.style.opacity = (ph * 0.85).toFixed(3);
+      if (lid) lid.style.opacity = (ph * 0.45).toFixed(3);
       // блик в очках чуть запаздывает за телефоном
       if (glint) glint.style.opacity = (phoneLevel(now - 120) * 0.7).toFixed(3);
+      for (var i = 0; i < rings.length; i++) drawRing(rings[i], now - phoneAt - 150 - i * RING_GAP);
 
       requestAnimationFrame(loop);
     });
@@ -142,7 +133,7 @@ document.addEventListener('DOMContentLoaded', function () {
     startFlicker(performance.now());
   };
   window.debugPhone = function () {
-    phoneAt = performance.now();
+    phoneEvent(performance.now());
   };
 
   init();

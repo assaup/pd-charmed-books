@@ -1,7 +1,25 @@
-/* 7.css — сцена 7: сервисный центр; «всё в порядке», но телефон тихо оживает */
+/* 7.css — сцена 7: сервисный центр; «всё в порядке», но телефон тихо оживает.
+   Слои из «ШЕПОТ КОДА (1).zip», координаты — в px картинки 1920×1920 */
 
 #overflow-wrapper {
   isolation: isolate;
+}
+
+/* Камера медленно наезжает; мастер приближается чуть сильнее фона — параллакс */
+#camera {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 45%;
+  animation: push 26s ease-in-out infinite alternate;
+}
+
+@keyframes push {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
 }
 
 #bg {
@@ -10,13 +28,46 @@
   width: 100%;
 }
 
-/* Лампа слева: свет дышит, #lamp-dark гасит его при сбое (из JS) */
 .light {
   position: absolute;
   inset: 0;
   pointer-events: none;
 }
 
+/* Розовый неон за полками гудит неровно */
+#neon {
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(7% 4% at 14% 1%, rgba(255, 90, 220, 0.55) 0%, rgba(0, 0, 0, 0) 100%),
+    radial-gradient(7% 4% at 26% 1%, rgba(255, 90, 220, 0.5) 0%, rgba(0, 0, 0, 0) 100%),
+    radial-gradient(6% 2.5% at 74% 13%, rgba(255, 80, 210, 0.6) 0%, rgba(0, 0, 0, 0) 100%),
+    radial-gradient(9% 5% at 93% 1.6%, rgba(255, 90, 220, 0.5) 0%, rgba(0, 0, 0, 0) 100%);
+  animation: hum 7s linear infinite;
+}
+
+@keyframes hum {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  18% {
+    opacity: 0.75;
+  }
+  21% {
+    opacity: 0.5;
+  }
+  45% {
+    opacity: 0.9;
+  }
+  70% {
+    opacity: 0.55;
+  }
+  74% {
+    opacity: 0.8;
+  }
+}
+
+/* Лампа слева: свет дышит, #lamp-dark гасит его при сбое (из JS) */
 #lamp-light {
   mix-blend-mode: screen;
   background:
@@ -30,67 +81,151 @@
   opacity: 0;
 }
 
-/* Пылинки в луче лампы */
+/* Пыль в луче (слой -1, 312 px): две копии плывут вразнобой; яркость — из JS вслед за лампой */
 #dust {
   position: absolute;
-  inset: 0;
+  left: -0.052%;
+  top: 16.25%;
+  width: 15.469%;
+  aspect-ratio: 297 / 675;
   mix-blend-mode: screen;
   pointer-events: none;
 }
 
-#dust span {
+#dust img {
   position: absolute;
-  width: 0.35%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: rgb(190, 245, 255);
-  box-shadow: 0 0 0.4vmin rgba(150, 240, 255, 0.9);
+  inset: 0;
+  width: 100%;
+  display: block;
+  filter: contrast(2.2) brightness(1.4); /* гасит тёмные ореолы, оставляет светлые точки */
+  animation: float 14s ease-in-out infinite alternate;
 }
 
-/* Пар над кружкой: спрайт 1712..1890 × 1100..1437 px, колышется и тает */
-#steam {
+#dust img:nth-child(2) {
+  opacity: 0.5;
+  animation-duration: 19s;
+  animation-delay: -7s;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes float {
+  0% {
+    transform: translate(0, -2%);
+  }
+  50% {
+    transform: translate(4%, 1%);
+  }
+  100% {
+    transform: translate(-3%, 3%);
+  }
+}
+
+/* Блики на кончиках отвёрток: короткая звёздочка раз в несколько секунд */
+.spark {
+  position: absolute;
+  width: 2.4%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle,
+      rgba(255, 255, 255, 0.95) 0,
+      rgba(160, 240, 255, 0.5) 12%,
+      transparent 30%
+    ),
+    linear-gradient(90deg, transparent 0, rgba(200, 250, 255, 0.9) 50%, transparent 100%) center /
+      100% 6% no-repeat,
+    linear-gradient(0deg, transparent 0, rgba(200, 250, 255, 0.9) 50%, transparent 100%) center / 6%
+      100% no-repeat;
+  opacity: 0;
+  animation: spark 8s ease-out infinite;
+}
+
+#spark-1 {
+  left: 38%;
+  top: 87.8%;
+}
+
+#spark-2 {
+  left: 36.5%;
+  top: 91.7%;
+  animation-duration: 11s;
+  animation-delay: -4s;
+}
+
+@keyframes spark {
+  0%,
+  88% {
+    opacity: 0;
+    transform: scale(0.3) rotate(0deg);
+  }
+  92% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.4) rotate(90deg);
+  }
+}
+
+/* Пар над кружкой: спрайт 1712..1890 × 1100..1437 px, две копии поднимаются по очереди;
+   кружка закрывает их основание */
+.steam {
   left: 89.167%;
   top: 57.292%;
   width: 9.271%;
   mix-blend-mode: screen;
   transform-origin: 40% 100%;
   pointer-events: none;
-  animation: steam 6s ease-in-out infinite;
+  opacity: 0;
+  animation: steam 7s ease-in-out infinite;
+}
+
+.steam + .steam {
+  animation-delay: -3.5s;
 }
 
 @keyframes steam {
   0% {
-    opacity: 0.35;
-    transform: translateY(2%) skewX(-3deg) scaleY(0.96);
+    opacity: 0;
+    transform: translateY(8%) skewX(-3deg) scale(0.94);
   }
-  50% {
+  25% {
     opacity: 0.75;
-    transform: translateY(-3%) skewX(4deg) scaleY(1.04);
+  }
+  65% {
+    opacity: 0.45;
+    transform: translateY(-8%) skewX(4deg) scale(1.02);
   }
   100% {
-    opacity: 0.35;
-    transform: translateY(2%) skewX(-3deg) scaleY(0.96);
+    opacity: 0;
+    transform: translateY(-22%) skewX(-2deg) scale(1.08);
   }
 }
 
-/* Мастер: слой 283..1632 × 40..1563 px. Дышит только увеличением от нижнего края,
-   иначе из-под слоя выглянет он же на фоне */
-#man {
-  position: absolute;
-  left: 14.74%;
-  top: 2.083%;
-  width: 70.26%;
-  aspect-ratio: 1349 / 1523;
-  transform-origin: 50% 100%;
-  pointer-events: none;
-  animation: breathe 4.8s ease-in-out infinite alternate;
+/* Кружка (1642, 1416 px) */
+#mug {
+  left: 85.521%;
+  top: 73.75%;
+  width: 14.479%;
 }
 
-#man img {
+/* Мастер с ноутбуком и телефоном (285..1635 × 41..1565 px): дышит и приближается сильнее фона.
+   Только увеличение от нижнего края — на фоне он нарисован, иначе выглянет копия */
+#man {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  display: block;
+  left: 14.844%;
+  top: 2.135%;
+  width: 70.313%;
+  aspect-ratio: 1350 / 1524;
+  transform-origin: 50% 100%;
+  pointer-events: none;
+  animation:
+    breathe 4.8s ease-in-out infinite alternate,
+    parallax 26s ease-in-out infinite alternate;
 }
 
 @keyframes breathe {
@@ -102,21 +237,77 @@
   }
 }
 
-/* Экран телефона (слой 786, 975 px): повёрнутый прямоугольник по углам экрана, вспыхивает из JS */
+@keyframes parallax {
+  from {
+    scale: 1;
+  }
+  to {
+    scale: 1.025;
+  }
+}
+
+#man img {
+  position: absolute;
+  display: block;
+}
+
+#body {
+  inset: 0;
+  width: 100%;
+}
+
+/* Ноутбук (549, 897 px) — под мастером: большие пальцы лежат поверх крышки */
+#laptop,
+#laptop-glow {
+  left: 19.556%;
+  top: 56.168%;
+  width: 63.111%;
+}
+
+/* Свет телефона на крышке ноутбука — вспыхивает вместе с ним (из JS) */
+#laptop-glow {
+  mix-blend-mode: screen;
+  filter: brightness(1.5) drop-shadow(0 0 0.8vmin rgb(110, 235, 255));
+  opacity: 0;
+}
+
+/* Телефон (789, 978 px) — вырезан из фона по отверстию в ноутбуке */
+#phone,
+#phone-screen {
+  left: 37.333%;
+  top: 61.483%;
+  width: 22.889%;
+}
+
+/* Экран телефона: повёрнутый прямоугольник по углам экрана, вспыхивает из JS */
 #phone-screen {
   position: absolute;
-  left: 37.287%;
-  top: 61.392%;
-  width: 23.203%;
-  aspect-ratio: 313 / 163;
+  aspect-ratio: 309 / 167;
   background: linear-gradient(
     115deg,
     rgba(60, 200, 230, 0.2),
     rgba(170, 250, 255, 0.85) 55%,
     rgba(60, 200, 230, 0.3)
   );
-  clip-path: polygon(4.3% 70.6%, 55.5% 4.6%, 95.4% 28.8%, 41.5% 95.4%);
+  clip-path: polygon(4.8% 66.8%, 56.6% 4.8%, 94.5% 26.4%, 35.9% 94.3%);
   mix-blend-mode: screen;
+  opacity: 0;
+}
+
+/* Волны сигнала от телефона — сплюснуты, будто лежат на крышке; размер и прозрачность из JS */
+.ring {
+  position: absolute;
+  left: 48.78%;
+  top: 66.96%;
+  width: 16%;
+  aspect-ratio: 1;
+  border: 0.35vmin solid rgb(140, 245, 255);
+  border-radius: 50%;
+  box-shadow:
+    0 0 1vmin rgba(110, 235, 255, 0.8),
+    inset 0 0 1vmin rgba(110, 235, 255, 0.6);
+  mix-blend-mode: screen;
+  translate: -50% -50%;
   opacity: 0;
 }
 
@@ -126,7 +317,7 @@
   inset: 0;
   mix-blend-mode: screen;
   background: radial-gradient(
-    12% 3% at 53% 27.6%,
+    15% 3.5% at 50.7% 28.1%,
     rgba(180, 250, 255, 0.8) 0%,
     rgba(0, 0, 0, 0) 100%
   );
@@ -134,8 +325,16 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #steam,
+  #camera,
+  #neon,
+  #dust img,
+  .spark,
+  .steam,
   #man {
     animation: none;
+  }
+
+  .steam {
+    opacity: 0.6;
   }
 }
