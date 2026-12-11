@@ -154,6 +154,7 @@ document.addEventListener('DOMContentLoaded', function () {
       pageDiv.appendChild(
         el('img', 'preview', {
           draggable: 'false',
+          loading: 'lazy', // грузится только при открытии оглавления
           id: getPageId(page.filename),
           src: getImagePath(page.image),
           srcset: `${getImagePath(page.image)} 2x`,

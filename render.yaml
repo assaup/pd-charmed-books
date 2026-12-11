@@ -7,3 +7,14 @@ services:
     buildCommand: 'true'
     staticPublishPath: .
     autoDeployTrigger: commit
+    # картинки, шрифты и иконки браузер хранит сутки; html, css и js — без кэша, чтобы правки были видны сразу
+    headers:
+      - path: /assets/img/*
+        name: Cache-Control
+        value: public, max-age=86400
+      - path: /fonts/*
+        name: Cache-Control
+        value: public, max-age=86400
+      - path: /svg/*
+        name: Cache-Control
+        value: public, max-age=86400
