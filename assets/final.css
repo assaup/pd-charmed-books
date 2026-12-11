@@ -1,0 +1,60 @@
+#bg {
+  left: 0;
+  top: 0;
+  width: 100%;
+}
+
+/* дальше — только через выбор концовки */
+#UI #UI__navigation #UI__next-page-button {
+  display: none;
+}
+
+#textbox .endings {
+  align-self: stretch;
+  margin: 24px 0;
+  padding: 0;
+  list-style: none;
+}
+
+#textbox .ending {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+  padding: 16px 20px;
+  border: 1px solid rgba(79, 177, 196, 0.6);
+  border-radius: 8px;
+  font-size: calc(16px + 8 * ((100vw - 767px) / (1920 - 767)));
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+#textbox a.ending:hover,
+#textbox a.ending:focus-visible {
+  background-color: rgba(79, 177, 196, 0.22);
+  outline: none;
+}
+#textbox .ending.is-locked {
+  border-color: rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.4);
+  cursor: not-allowed;
+}
+
+.ending__cost {
+  font-size: 0.7em;
+  font-weight: 400;
+}
+
+#textbox .restart {
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.7);
+  font: inherit;
+  cursor: pointer;
+}
+#textbox .restart:hover {
+  color: var(--color-text);
+}

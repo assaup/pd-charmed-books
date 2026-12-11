@@ -5,7 +5,8 @@ document.addEventListener('DOMContentLoaded', function () {
     skipPages: [1, 7, 11, 15, 20, 25, 26, 27, 28, 29],
     imageExtension: 'png', // формат картинок которые скрипт подсасывает из table-of-content
 
-    hiddenPages: [],
+    // концовки открываются только с экрана выбора
+    hiddenPages: ['46.html', '46_2.html', '46_3.html'],
     //тут лежат нестандартные страницы (например, когда у вас несколько версий одной страницы должны переключаться скриптом и быть в разных html)
     customPages: [
       { filename: '11_1.html', label: '11.1', image: 'page-11-1', insertAfter: 11 },
@@ -14,9 +15,18 @@ document.addEventListener('DOMContentLoaded', function () {
       { filename: '15_1.html', label: '15.1', image: 'page-15-1', insertAfter: 15 },
       { filename: '15_2.html', label: '15.2', image: 'page-15-2', insertAfter: 15 },
       { filename: '15_3.html', label: '15.3', image: 'page-15-3', insertAfter: 15 },
+      { filename: 'final.html', label: 'Выбор концовки', image: 'page-final', insertAfter: 45 },
+      { filename: '46_2.html', label: 'Концовка 2', image: 'page-46-2', insertAfter: 46 },
+      { filename: '46_3.html', label: 'Концовка 3', image: 'page-46-3', insertAfter: 46 },
     ],
     // тут страницы с нестандартными переходами
-    customNavigation: {},
+    // next: null — дальше не листается
+    customNavigation: {
+      'final.html': { next: null },
+      '46.html': { prev: 'final.html', next: 'final.html' },
+      '46_2.html': { prev: 'final.html', next: 'final.html' },
+      '46_3.html': { prev: 'final.html', next: 'final.html' },
+    },
     //тут страницы на которых нужно выключит навигацию стрелками клавы
     disabledKeyboardPages: [],
 
@@ -97,7 +107,9 @@ document.addEventListener('DOMContentLoaded', function () {
     const currentFilename = getCurrentFilename();
     const currentPage = pages.find((p) => p.filename === currentFilename) || pages[0];
     const maxPageNum = UI_CONFIG.totalStandardPages;
-    const currentNum = currentPage.isIndex ? 0 : parseFloat(currentPage.label) || 0;
+    const currentNum = currentPage.isIndex
+      ? 0
+      : parseFloat(currentPage.label) || Math.floor(currentPage.sortKey);
     const progressPercent = Math.min(100, Math.max(0, (currentNum / maxPageNum) * 100));
 
     const sidebar = el('div', '', { id: 'UI__sidebar' });
@@ -139,7 +151,11 @@ document.addEventListener('DOMContentLoaded', function () {
       pageDiv.appendChild(
         el('img', 'content__play', { draggable: 'false', src: './svg/UI/tocPlay.svg' }),
       );
-      pageDiv.appendChild(el('span', '', {}, [page.isIndex ? 'Пролог' : `Страница ${page.label}`]));
+      pageDiv.appendChild(
+        el('span', '', {}, [
+          page.isIndex ? 'Пролог' : isNaN(page.label) ? page.label : `Страница ${page.label}`,
+        ]),
+      );
       // превью из table-of-content; пока картинки нет — не показываем битую иконку
       pageDiv.appendChild(
         el('img', 'preview', {
@@ -216,6 +232,7 @@ document.addEventListener('DOMContentLoaded', function () {
         direction === 'next'
           ? UI_CONFIG.customNavigation[currentFilename].next
           : UI_CONFIG.customNavigation[currentFilename].prev;
+      if (target === null) return;
       if (target) {
         window.location.href = target;
         return;
