@@ -10,6 +10,12 @@ document.addEventListener('DOMContentLoaded', function() {
             { filename: '6_1.html', label: '6.1', image: 'page-6-1', insertAfter: 6 },
             { filename: '6_2.html', label: '6.2', image: 'page-6-2', insertAfter: 6 },
             { filename: '6_3.html', label: '6.3', image: 'page-6-3', insertAfter: 6 },
+            { filename: '11_1.html', label: '11.1', image: 'page-11-1', insertAfter: 11 },
+            { filename: '11_2.html', label: '11.2', image: 'page-11-2', insertAfter: 11 },
+            { filename: '11_3.html', label: '11.3', image: 'page-11-3', insertAfter: 11 },
+            { filename: '15_1.html', label: '15.1', image: 'page-15-1', insertAfter: 15 },
+            { filename: '15_2.html', label: '15.2', image: 'page-15-2', insertAfter: 15 },
+            { filename: '15_3.html', label: '15.3', image: 'page-15-3', insertAfter: 15 },
         ],
         // тут страницы с нестандартными переходами
         customNavigation: {
