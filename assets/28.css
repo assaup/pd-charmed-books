@@ -1,0 +1,172 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #0b071a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* Контейнер сцены с сохранением пропорций фона (1:1) */
+.scene {
+  position: relative;
+  width: 100vw;
+  max-width: 800px;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 0 40px rgba(138, 43, 226, 0.35);
+}
+
+.scene__img {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+.scene__stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  animation: cameraWalk 4s ease-in-out infinite;
+}
+
+/* 1. Фон с легким покачиванием камеры (эффект прогулки) */
+.scene__bg {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+
+}
+
+/* 2. Рука с пакетами (Диана, слева) */
+.scene__bags {
+    top: 39%;
+    left: 4%;
+    width: 20%;
+    z-index: 2;
+    transform-origin: 85% 5%;
+    animation: swingBags 3.5s ease-in-out infinite;
+
+}
+
+/* 3. Жестикулирующая рука (Аня, справа) */
+.scene__anya-hand {
+    top: 25.7%;
+    left: 64.5%;
+    width: 16%;
+    z-index: 3;
+    transform-origin: 15% 85%;
+    animation: waveHand 3.2s ease-in-out infinite;
+}
+
+/* 4. Рты / улыбки для разговора */
+.scene__smile {
+  z-index: 4;
+  opacity: 1; /* Теперь улыбка видна всегда */
+  transform: scaleY(0.25); /* В покое — легкая прикрытая улыбка */
+  transform-origin: center center;
+  transition: transform 0.08s ease;
+}
+
+/* Улыбка Дианы (смотрит вправо) */
+.scene__smile--diana {
+  top: 20%;
+  left: 34%;
+  width: 2.2%;
+}
+
+/* Улыбка Ани (смотрит влево) */
+.scene__smile--anya {
+  top: 20.7%;
+  left: 46.5%;
+  width: 2.3%;
+}
+
+/* 5. Слой со светом ТЦ */
+.scene__lighting {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  mix-blend-mode: screen; /* Красивое наложение неона */
+}
+
+.light-beam {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(45px);
+}
+
+/* Голубой свет от витрины справа */
+.light-beam--cyan {
+  top: 10%;
+  right: -10%;
+  width: 55%;
+  height: 80%;
+  background: radial-gradient(circle, rgba(0, 255, 255, 0.8) 0%, transparent 90%);
+  animation: neonPulseCyan 3.5s ease-in-out infinite alternate;
+}
+
+/* Фиолетовый свет слева/сверху */
+.light-beam--purple {
+  top: -10%;
+  left: -10%;
+  width: 60%;
+  height: 60%;
+  background: radial-gradient(circle, rgba(186, 85, 211, 0.75) 0%, transparent 80%);
+  animation: neonPulsePurple 4.5s ease-in-out infinite alternate;
+}
+
+/* Легкое общее мерцание неона
+.light-flicker {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(0, 255, 255, 0.08), rgba(186, 85, 211, 0.12));
+  animation: neonFlicker 5s infinite;
+} */
+
+/* === Keyframes === */
+
+@keyframes cameraWalk {
+  0%, 100% { transform: scale(1.03) translateY(0px); }
+  25% { transform: scale(1.035) translateY(-3px); }
+  50% { transform: scale(1.03) translateY(0px); }
+  75% { transform: scale(1.035) translateY(-3px); }
+}
+
+@keyframes swingBags {
+  0%, 100% { transform: rotate(-5deg) translateY(0); }
+  50% { transform: rotate(8deg) translateY(-4px); }
+}
+
+@keyframes waveHand {
+  0%, 100% { transform: rotate(-4deg); }
+  30% { transform: rotate(10deg) translateY(-3px); }
+  55% { transform: rotate(2deg); }
+  80% { transform: rotate(12deg) translateY(-2px); }
+}
+
+@keyframes neonPulseCyan {
+  0% { opacity: 0.3; transform: scale(0.95); }
+  100% { opacity: 0.8; transform: scale(1.08); }
+}
+
+@keyframes neonPulsePurple {
+  0% { opacity: 0.25; transform: scale(1); }
+  100% { opacity: 0.75; transform: scale(1.1); }
+}
+
+@keyframes neonFlicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 0.35; }
+  20%, 24%, 55% { opacity: 0.05; } /* Быстрое моргание лампы */
+}
