@@ -127,14 +127,6 @@ body {
   animation: neonPulsePurple 4.5s ease-in-out infinite alternate;
 }
 
-/* Легкое общее мерцание неона
-.light-flicker {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(120deg, rgba(0, 255, 255, 0.08), rgba(186, 85, 211, 0.12));
-  animation: neonFlicker 5s infinite;
-} */
-
 /* === Keyframes === */
 
 @keyframes cameraWalk {
